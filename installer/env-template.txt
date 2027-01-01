@@ -1,0 +1,43 @@
+# -- INLISLite v3.3 -- Konfigurasi Lingkungan --
+# File ini dibuat otomatis oleh installer.
+# Jangan dihapus atau diedit sembarangan.
+# Pengaturan SMTP, AI, dan API lainnya dilakukan via menu
+#   Pengaturan > Pengaturan Email & API di panel admin.
+
+CI_ENVIRONMENT = production
+
+app.indexPage = ''
+app.baseURL = 'http://localhost/'
+app.siteURL = 'http://localhost/'
+app.checkURL = false
+
+database.default.hostname = localhost
+database.default.database = inlislite_v33
+database.default.username = root
+database.default.password = 
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+
+database.data.hostname = localhost
+database.data.database = inlislite_v33
+database.data.username = root
+database.data.password = 
+database.data.DBDriver = MySQLi
+database.data.port = 3306
+
+encryption.key = INLISLITE-PERPUSNAS-RI
+security.TOKEN_SECRET = cskhfuwt48wbfjn3i4utnjf38754hf3yfbjc93758thrjsnf83hcwn8437
+security.TOKEN_IAT = 10
+security.TOKEN_NBF = 60
+security.TOKEN_EXP = 3600
+security.TOKEN_ALG = 'HS256'
+
+# API Key untuk koneksi ke server INLISLite Pusat
+# Dapat diubah via menu Pengaturan > Pengaturan Email & API
+API_KEY = 5a7a3b8f-2a3b-4c4d-8e1a-9b3c2d1e0f0a
+FLASK_API_BASEURL = "https://api-inlislite.perpusnas.go.id/"
+
+is_opac_cache = 0
+is_dashboard_cache = 0
+is_home_cache = 0
+Is_keanggotaan_online = 1

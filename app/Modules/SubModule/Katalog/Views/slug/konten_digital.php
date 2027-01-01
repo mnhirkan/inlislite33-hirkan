@@ -1,0 +1,39 @@
+<div class="card-header">
+    <i class="header-icon lnr-book icon-gradient bg-plum-plate"> </i> Konten Digital <span class="badge badge-secondary"><?= count((array) $files) ?> file</span>
+    <div class="btn-actions-pane-right actions-icon-btn">
+        <?php if (count($files) < 3) : ?>
+            <a href="javascript:void(0);" data-id="" data-ref-id="<?= $catalog->ID ?>" data-field="FileURL" data-title-header="Upload Konten Digital" data-title-file="File Konten Digital" data-dropzone-url="<?= base_url('katalog/do_upload') ?>" data-upload-url="<?= base_url('api/katalog/upload_file') ?>" data-max-files="3" data-max-size="12" data-format=".pdf" data-format-title="Format (PDF). Max 12MB" data-redirect-url="<?= base_url('katalog/edit/' . $catalog->ID . '?slug=konten_digital') ?>" title="" class="btn btn-success upload-data">
+                <i class="fa fa-plus"></i> Tambah File
+            </a>
+        <?php endif; ?>
+    </div>
+</div>
+<div class="card-body">
+    <?php foreach ($files as $row) : ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="position-relative form-group">
+                    <div class="mb-2">
+                        <div><strong>Nama File:</strong> <code><?= esc(basename($row->FileURL)) ?></code>
+                            <span class="badge badge-info"><?= strpos($row->FileURL, 'encrypted_') === 0 ? 'Terenkripsi' : 'Biasa' ?></span>
+                        </div>
+                        <?php if (!empty($row->CreateDate)) : ?>
+                            <small class="text-muted">Terakhir diunggah: <?= esc(date('d/m/Y H:i', strtotime($row->CreateDate))) ?></small>
+                        <?php endif; ?>
+                    </div>
+                    <?php if (strpos($row->FileURL, 'encrypted_') === 0) : ?>
+                        <a href="<?= base_url('katalog/view_decrypted/' . encData($row->ID)) ?>" target="_blank" class="btn btn-info btn-sm"><i class="fa fa-file-pdf"></i> Lihat File</a>
+                    <?php else : ?>
+                        <a href="<?= base_url('uploads/katalog/' . $row->FileURL) ?>" target="_blank" class="btn btn-info btn-sm"><i class="fa fa-file-pdf"></i> Lihat File</a>
+                    <?php endif; ?>
+                    <a href="javascript:void(0);" data-id="<?= $row->ID ?>" data-ref-id="<?= $catalog->ID ?>" data-field="FileURL" data-title-header="Upload Konten Digital" data-title-file="File Konten Digital" data-dropzone-url="<?= base_url('katalog/do_upload') ?>" data-upload-url="<?= base_url('api/katalog/upload_file') ?>" data-max-files="1" data-max-size="12" data-format=".pdf" data-format-title="Format (PDF). Max 12MB" data-redirect-url="<?= base_url('katalog/edit/' . $catalog->ID . '?slug=konten_digital') ?>" title="" class="btn btn-warning btn-sm upload-data"><i class="fa fa-pencil"></i> Ubah File</a>
+                    <a href="<?= base_url('api/katalog/delete_file/' . $row->ID) ?>" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i> Hapus File</a>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<?= $this->section('script'); ?>
+<?= $this->include('Katalog\Views\slug\upload_modal'); ?>
+<?= $this->endSection('script'); ?>

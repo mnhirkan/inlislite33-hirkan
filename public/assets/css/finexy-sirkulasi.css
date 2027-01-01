@@ -1,0 +1,257 @@
+/* ============================================================
+   Flymotion circulation (sirkulasi) — token + component canvas.
+   Ported from admin_zavier/css/finexy-sirkulasi.css and
+   pages/submodule/sirkulasi/peminjaman/{shared,add}.css.
+   Loaded on Sirkulasi views; requires class
+   "sirkulasi-page loan-page" on .app-main__inner.
+   Overrides the navy :root palette declared inline in
+   Sirkulasi/Peminjaman/Views/add.php.
+   ============================================================ */
+.sirkulasi-page,
+.loan-page {
+    /* Flymotion circulation tokens */
+    --sx-primary: #3b82f6;
+    --sx-primary-dark: #2563eb;
+    --sx-primary-soft: #eff6ff;
+    --sx-accent: #1565c0;
+    --sx-success: #10b981;
+    --sx-warning: #1565c0;
+    --sx-danger: #ef4444;
+    --sx-text: #1f2937;
+    --sx-muted: #6b7280;
+    --sx-border: #e5e7eb;
+    --sx-surface: #ffffff;
+    --sx-subtle: #faf9f7;
+
+    /* Blue/gray scale the inline view CSS consumes */
+    --blue-900: #1e3a8a;
+    --blue-800: #1d4ed8;
+    --blue-700: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-200: #bfdbfe;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --success:  #10b981;
+    --danger:   #ef4444;
+    --gray-800: #1f2937;
+    --gray-500: #6b7280;
+    --gray-300: #e5e7eb;
+    --gray-100: #faf9f7;
+    --white:    #ffffff;
+    --radius-xl: 16px;
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --shadow-card: 0 4px 20px rgba(0,0,0,.02);
+    --shadow-btn:  0 4px 10px rgba(37,99,235,.2);
+
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+/* ---- Step progress ---- */
+.sirkulasi-page .pm-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+.sirkulasi-page .step-dot { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sirkulasi-page .step-circle {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    border: 2.5px solid var(--gray-300);
+    color: var(--gray-500);
+    background: #fff;
+    transition: all .3s;
+}
+.sirkulasi-page .step-circle.active {
+    background: linear-gradient(135deg, var(--blue-800), var(--blue-500));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: var(--shadow-btn);
+}
+/* Fix: inline view CSS coloured inactive labels white */
+.sirkulasi-page .step-label { color: var(--gray-500); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.sirkulasi-page .step-label.active { color: var(--blue-800); }
+.sirkulasi-page .step-circle.done,
+.sirkulasi-page .step-line.done { background: var(--success); border-color: transparent; color: #fff; }
+.sirkulasi-page .step-line {
+    flex: 1; height: 2px;
+    background: var(--gray-300);
+    margin: 0 6px 20px;
+    max-width: 80px;
+}
+
+/* ---- Inner card / panel ---- */
+.sirkulasi-page .pm-inner-card,
+.sirkulasi-page .card,
+.sirkulasi-page .main-card {
+    background: var(--sx-surface);
+    border: 1px solid var(--sx-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 18px;
+    overflow: visible;
+}
+.sirkulasi-page .pm-inner-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sx-border);
+    background: #fff;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+.sirkulasi-page .pm-inner-header h5,
+.sirkulasi-page .pm-inner-header .h-icon {
+    font-size: 15px; font-weight: 600; color: var(--sx-text); margin: 0;
+}
+.sirkulasi-page .pm-inner-header .h-icon { color: var(--sx-primary); font-size: 18px; }
+.sirkulasi-page .pm-inner-body { padding: 20px; }
+
+/* ---- Inputs ---- */
+.sirkulasi-page .pm-input-wrap { position: relative; display: flex; align-items: center; }
+.sirkulasi-page .pm-input,
+.sirkulasi-page .form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid var(--sx-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: var(--sx-text);
+    font-size: .9rem;
+    box-shadow: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.sirkulasi-page .pm-input:focus,
+.sirkulasi-page .form-control:focus {
+    border-color: var(--sx-primary);
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 16%);
+    outline: none;
+}
+.sirkulasi-page .input-icon {
+    position: absolute;
+    left: 14px;
+    color: var(--sx-muted);
+    font-size: 15px;
+    pointer-events: none;
+}
+.sirkulasi-page .pm-hint { margin-top: 6px; font-size: .8rem; color: var(--sx-muted); }
+.sirkulasi-page label {
+    font-size: .8rem; font-weight: 600; color: var(--sx-text); margin-bottom: 6px;
+}
+.sirkulasi-page .form-group { margin-bottom: 16px; }
+
+/* ---- Buttons ---- */
+.sirkulasi-page .pm-btn,
+.sirkulasi-page .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: var(--radius-md);
+    font-size: .875rem; font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+.sirkulasi-page .pm-btn-primary,
+.sirkulasi-page .btn-primary {
+    background: var(--sx-primary); border-color: var(--sx-primary); color: #fff;
+}
+.sirkulasi-page .pm-btn-primary:hover,
+.sirkulasi-page .btn-primary:hover { background: var(--sx-primary-dark); border-color: var(--sx-primary-dark); }
+.sirkulasi-page .btn-success { background: var(--sx-success); border-color: var(--sx-success); color: #fff; }
+.sirkulasi-page .btn-danger  { background: var(--sx-danger);  border-color: var(--sx-danger);  color: #fff; }
+
+/* ---- Scan area ---- */
+.sirkulasi-page .scan-center { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0; text-align: center; }
+.sirkulasi-page .scan-circle {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    background: var(--sx-primary-soft);
+    color: var(--sx-primary);
+}
+
+/* ---- Alerts ---- */
+.sirkulasi-page .pm-alert {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    font-size: .85rem;
+    margin-bottom: 14px;
+}
+.sirkulasi-page .pm-alert.pm-alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; }
+.sirkulasi-page .pm-alert.pm-alert-bad  { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; }
+.sirkulasi-page .pm-alert.pm-alert-ok   { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+
+/* ---- Tips / how-to ---- */
+.sirkulasi-page .howto-grid,
+.sirkulasi-page .tips-grid { display: grid; gap: 12px; }
+.sirkulasi-page .howto-card,
+.sirkulasi-page .tips-box {
+    background: var(--sx-subtle);
+    border: 1px solid var(--sx-border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+}
+.sirkulasi-page .howto-card h6 { margin: 0 0 4px; font-size: .85rem; font-weight: 700; color: var(--sx-text); }
+.sirkulasi-page .howto-card p  { margin: 0; font-size: .8rem; color: var(--sx-muted); line-height: 1.6; }
+.sirkulasi-page .tips-ok   { color: var(--sx-success); }
+.sirkulasi-page .tips-warn { color: var(--sx-warning); }
+
+/* ---- Counters ---- */
+.sirkulasi-page .hc-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--sx-primary-soft);
+    color: var(--sx-primary);
+    font-size: 16px;
+}
+.sirkulasi-page .hc-num { font-size: 1.05rem; font-weight: 700; color: var(--sx-text); }
+
+/* ---- Tables ---- */
+.sirkulasi-page table.table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.sirkulasi-page table.table thead th {
+    background: var(--sx-surface);
+    border-bottom: 1px solid var(--sx-border);
+    color: var(--sx-text);
+    font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: normal;
+    padding: 11px 12px; vertical-align: middle; white-space: nowrap;
+}
+.sirkulasi-page table.table tbody td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #eef1f6;
+    font-size: .8rem; color: var(--sx-text); vertical-align: middle;
+}
+.sirkulasi-page table.table tbody tr:hover td { background: var(--sx-primary-soft); }
+.sirkulasi-page table.table tbody tr:last-child td { border-bottom: 0; }
+.sirkulasi-page .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ---- Page title ---- */
+.sirkulasi-page .app-page-title { margin-bottom: 20px !important; }
+.sirkulasi-page .page-title-subheading { font-size: .8rem; color: var(--sx-muted); margin-top: 2px; }
+
+/* ---- Modals ---- */
+.circulation-modal .modal-content {
+    border: 0; border-radius: var(--radius-xl);
+    box-shadow: 0 20px 50px -12px rgba(23,36,59,.25);
+}
+.circulation-modal .modal-header { background: #fff; border-bottom: 1px solid var(--sx-border); padding: 18px 22px; }
+.circulation-modal .modal-title { font-size: 1rem; font-weight: 600; color: var(--sx-text); }
+.circulation-modal .modal-body { padding: 22px; }
+.circulation-modal .modal-footer { padding: 14px 22px; border-top: 1px solid var(--sx-border); }
+
+@media (max-width: 767.98px) {
+    .sirkulasi-page .pm-input,
+    .sirkulasi-page .form-control { font-size: 1rem; }
+    .sirkulasi-page .step-label { font-size: 10px; }
+}

@@ -1,0 +1,32 @@
+[data-lucide] {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    stroke-width: 2;
+    vertical-align: -0.125em;
+}
+
+.lucide-fw {
+    width: 1.25em;
+    text-align: center;
+}
+
+.lucide-icon-lg { width: 1.333em; height: 1.333em; }
+.lucide-icon-1x { width: 1em; height: 1em; }
+.lucide-icon-2x { width: 2em; height: 2em; }
+.lucide-icon-3x { width: 3em; height: 3em; }
+.lucide-icon-4x { width: 4em; height: 4em; }
+.lucide-icon-5x { width: 5em; height: 5em; }
+.lucide-icon-6x { width: 6em; height: 6em; }
+.lucide-icon-7x { width: 7em; height: 7em; }
+.lucide-icon-8x { width: 8em; height: 8em; }
+.lucide-icon-9x { width: 9em; height: 9em; }
+.lucide-icon-10x { width: 10em; height: 10em; }
+
+.lucide-spin {
+    animation: lucide-spin 1s linear infinite;
+}
+
+@keyframes lucide-spin {
+    to { transform: rotate(360deg); }
+}

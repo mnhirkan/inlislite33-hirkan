@@ -1,0 +1,419 @@
+/* =========================================================
+   Finexy Mobile UI  (assets/css/finexy-mobile.css)
+   Refactor tampilan admin/Inlislite agar 100% responsif pada
+   layar mobile (max-width: 768px) TANPA mengubah tampilan desktop.
+   Dimuat PALING AKHIR (setelah finexy-table-ui.css) agar menang
+   dari aturan tema.
+   ========================================================= */
+
+/* =========================================================
+   1. GLOBAL (semua halaman admin)
+   ========================================================= */
+@media (max-width: 768px) {
+
+    /* ---- Top navbar: seimbangkan hamburger kiri & avatar kanan ---- */
+    .navbar-dash { height: 60px; padding: 0 12px; }
+    .navbar-dash-left { gap: 8px; }
+
+    .sidebar-toggle-dash {
+        width: 40px; height: 40px; padding: 0 !important;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 10px; flex: 0 0 auto;
+    }
+    .navbar-dash-brand { gap: 8px; }
+    .navbar-dash-brand img { width: 32px !important; height: 32px !important; }
+    .navbar-dash-brand .brand-name { font-size: .9rem; }
+
+    .header-clock { display: none !important; }
+    .navbar-dash-end { gap: 4px; }
+
+    .user-dropdown-btn {
+        padding: 0 !important; gap: 0 !important;
+        min-width: 40px; min-height: 40px;
+        justify-content: center; align-items: center;
+        border-radius: 50%;
+    }
+    .user-dropdown-btn .profile-info { display: none !important; }
+    .user-dropdown-btn img { width: 40px !important; height: 40px !important; }
+
+    /* ---- Container & card padding: hindari card di dalam card ---- */
+    .main-dash { padding: 12px !important; }
+    .app-main__inner { padding: 0 !important; }
+    .card-body { padding: 14px !important; }
+    .card-header { padding: 12px 14px !important; }
+    .dashboard-container { padding: 0 !important; }
+
+    /* ---- Standar touch target ---- */
+    .main-dash .btn { min-height: 40px; }
+    .main-dash .btn-sm { min-height: 36px; }
+    .main-dash .form-check-input { width: 20px; height: 20px; margin-top: 0; }
+
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_paginate .paginate_button {
+        min-width: 44px !important; height: 44px !important;
+        padding: 0 12px !important; font-size: .85rem !important;
+    }
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_info {
+        padding-top: 10px !important; font-size: .78rem !important;
+    }
+}
+
+/* =========================================================
+   1b. HALAMAN DASHBOARD  (view: Dashboard/Views/index.php)
+   Aturan mobile dipindahkan dari finexy-dashboard.css agar berada
+   di file terversi (v=1) sehingga tidakkena cache browser lama.
+   ========================================================= */
+@media (max-width: 768px) {
+
+    .dashboard-container { padding: 0 !important; max-width: none; }
+    .app-main__inner { padding: 0 !important; }
+
+    /* Header halaman: judul & subtitle menumpuk */
+    .page-header {
+        flex-direction: column; align-items: flex-start;
+        gap: 6px; margin-bottom: 16px;
+    }
+    .page-title h1 { font-size: 19px; }
+    .page-title .page-subtitle { font-size: 12.5px; margin-top: 2px; }
+
+    /* Judul seksi: judul kiri, link kanan, boleh wrap */
+    .fm-section-head { margin-bottom: 10px; padding: 0; gap: 8px; }
+    .fm-section-head h3 { font-size: .72rem; letter-spacing: .04em; }
+    .fm-section-head a { font-size: .72rem; white-space: nowrap; }
+
+    /* Kartu metrik: 2x2 (menghemat panjang halaman ~50%) */
+    .stats-grid, .stats-grid-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important; margin-bottom: 14px !important;
+    }
+    .stat-card {
+        padding: 12px !important; border-radius: 14px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,.03);
+    }
+    .stat-card:hover { transform: none; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+    .stat-card-top { gap: 8px; align-items: flex-start; }
+    .stat-card-title { font-size: 12px; line-height: 1.25; font-weight: 600; color: #475569; }
+    .stat-card-icon {
+        width: 28px !important; height: 28px !important;
+        border-radius: 9px !important; flex-shrink: 0;
+    }
+    .stat-card-icon .fas, .stat-card-icon .fa,
+    .stat-card-icon svg { font-size: 13px !important; width: 13px; height: 13px; }
+    /* Kalahkan aturan inline <style> .stat-card .fas { font-size:20px } */
+    body[data-theme="finexy"] .stat-card .fas { font-size: 13px !important; }
+    .stat-card-number {
+        font-size: 20px !important; margin: 10px 0 6px !important;
+        letter-spacing: -.01em;
+    }
+    .stat-card-trend { gap: 5px; font-size: 10.5px; }
+    .trend-desc { font-size: 10.5px; line-height: 1.25; }
+    .badge-trend { padding: 3px 6px; font-size: 10px; }
+
+    /* Kartu chart: urutan mobile = judul -> deskripsi -> filter -> chart */
+    .bottom-grid-2 { gap: 12px !important; }
+    .bottom-card { padding: 14px !important; display: flex; flex-direction: column; }
+    .bottom-card-header { display: contents; }
+    .bottom-card-title { order: 1; margin: 0 0 4px; font-size: 14.5px; }
+    .bottom-card-title .fas { font-size: 14px; }
+    .bottom-card-desc { order: 2; margin: 0 0 12px !important; }
+    .bottom-card-header .period-select,
+    .period-select {
+        order: 3; width: 100% !important; margin-bottom: 12px;
+        padding: 9px 12px; font-size: 13px; border-radius: 10px;
+    }
+    .bottom-card .chart-container { order: 4; }
+    .chart-container { min-height: 220px; }
+
+    /* Tengah donut: total kunjungan */
+    .donut-center { top: 44%; }
+    .donut-center-total { font-size: 17px; }
+    .donut-center-label { font-size: 9px; }
+}
+
+/* =========================================================
+   2. HALAMAN KATALOG (Tabel Daftar Katalog)
+   ========================================================= */
+
+/* --- Toolbar filter & pencarian: satu baris (desktop) --- */
+.dataTables_wrapper .katalog-toolbar {
+    display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-left: 0 !important; margin-right: 0 !important;
+}
+.dataTables_wrapper .katalog-toolbar .k-search { margin-left: auto; }
+.dataTables_wrapper .katalog-toolbar .dataTables_filter { margin: 0; text-align: left; }
+.dataTables_wrapper .katalog-toolbar .dataTables_filter label { margin: 0; }
+
+/* --- Tombol tambah katalog (dropdown) : gaya dasar desktop --- */
+.katalog-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+}
+.katalog-add-wrap { position: relative; display: inline-block; margin-left: auto; }
+.kad-toggle { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.kad-menu {
+    display: none; position: absolute; right: 0; top: calc(100% + 6px);
+    min-width: 200px; background: #fff; border: 1px solid #e5e7eb;
+    border-radius: 10px; box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+    padding: 6px; z-index: 1060;
+}
+.kad-menu.show { display: block; }
+.kad-menu a {
+    display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+    border-radius: 8px; color: #475569; text-decoration: none; font-size: .875rem;
+}
+.kad-menu a:hover { background: #fff3ee; color: #e85a24; }
+
+/* --- Contextual bulk action bar (default tersembunyi) --- */
+.katalog-bulk-bar {
+    display: none; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 14px; padding: 10px 12px;
+    background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px;
+}
+.katalog-bulk-bar.show { display: flex; }
+.katalog-bulk-count {
+    font-size: .8rem; font-weight: 700; color: #b45309; margin-right: auto;
+}
+
+/* --- Kolom Judul: judul tebal + BIBID sub-teks (mobile) --- */
+.katalog-title-cell .k-title { font-weight: 700; color: #1f2937; line-height: 1.35; }
+.katalog-title-cell .k-bibid { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+@media (min-width: 769px) {
+    .katalog-title-cell .k-bibid { display: none; }
+}
+
+/* --- Child row / detail katalog : grid 2 kolom konsisten --- */
+.katalog-detail-grid { padding: 2px 0; }
+.katalog-detail-grid .k-d-row {
+    display: grid; grid-template-columns: 35% 65%; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid #f0f0f0; align-items: start;
+}
+.katalog-detail-grid .k-d-row:last-child { border-bottom: 0; }
+.katalog-detail-grid .k-d-label {
+    font-weight: 600; color: #64748b; text-align: left; font-size: .78rem;
+}
+.katalog-detail-grid .k-d-val {
+    text-align: left; color: #374151; font-size: .8rem; word-break: break-word;
+}
+
+@media (max-width: 768px) {
+
+    /* Toolbar filter & search dalam SATU baris: 25% / 75% */
+    .dataTables_wrapper .katalog-toolbar {
+        display: flex !important; align-items: center; gap: 10px; flex-wrap: nowrap;
+    }
+    .dataTables_wrapper .katalog-toolbar .k-len {
+        flex: 0 0 25%; max-width: 25%; min-width: 75px;
+    }
+    .dataTables_wrapper .katalog-toolbar .k-len .dataTables_length,
+    .dataTables_wrapper .katalog-toolbar .k-len label { width: 100%; margin: 0; }
+    .dataTables_wrapper .katalog-toolbar .k-len select { width: 100%; }
+    .dataTables_wrapper .katalog-toolbar .k-search { flex: 1 1 auto; min-width: 0; margin-left: 0 !important; }
+    .dataTables_wrapper .katalog-toolbar .k-search .dataTables_filter { width: 100%; margin: 0; text-align: left; }
+    .dataTables_wrapper .katalog-toolbar .k-search input { width: 100% !important; min-width: 0 !important; }
+
+    /* Tombol tambah katalog jadi full-width + menu stacked */
+    .katalog-card-header { flex-direction: column; align-items: stretch; }
+    .katalog-add-wrap { width: 100%; margin: 10px 0 0; }
+    .katalog-add-wrap .kad-toggle { width: 100%; min-height: 44px; justify-content: center; }
+    .katalog-add-wrap .kad-menu {
+        position: static; width: 100%; margin-top: 6px;
+        box-shadow: none; border-color: #e5e7eb;
+    }
+
+    /* Bulk action bar jadi sticky floating di bawah kartu */
+    .katalog-bulk-bar.show {
+        position: sticky; bottom: 0; z-index: 1040;
+        margin: 12px -14px -14px; padding: 10px 12px;
+        border-left: 0; border-right: 0; border-bottom: 0;
+        border-top: 2px solid #FF6B35; border-radius: 0;
+        box-shadow: 0 -6px 18px rgba(0, 0, 0, .08);
+        background: #fff; flex-wrap: nowrap;
+    }
+    .katalog-bulk-bar .btn {
+        flex: 1 1 0; white-space: nowrap;
+        font-size: .74rem; padding: 0 6px !important; gap: 4px;
+    }
+    .katalog-bulk-bar .katalog-bulk-count { display: none; }
+
+    /* Tabel katalog: rapikan */
+    #tbl_data { width: 100% !important; table-layout: auto !important; }
+    #tbl_data td { padding: 10px 8px !important; }
+    #tbl_data thead th { padding: 8px !important; font-size: .68rem !important; }
+
+    /* Indikator expand (accordion) */
+    #tbl_data td.dtr-control {
+        position: relative; width: auto !important; min-width: 56px;
+        text-align: center; white-space: nowrap; cursor: pointer;
+    }
+    #tbl_data td.dtr-control::before {
+        content: "+";
+        display: inline-block; vertical-align: middle;
+        width: 26px; height: 26px; border-radius: 8px; margin-right: 4px;
+        line-height: 26px; text-align: center;
+        background: #fff3ee; color: #FF6B35; font-weight: 700; font-size: 15px;
+        border: 1px solid #ffd9c6;
+    }
+    #tbl_data tr.parent td.dtr-control::before { content: "\2212"; }
+    #tbl_data td.dtr-control { font-size: .72rem; color: #94a3af; }
+
+    /* Tombol aksi di dalam detail grid: touch target 44px */
+    .katalog-detail-grid .k-d-val .btn {
+        width: 44px !important; height: 44px !important;
+        min-width: 44px !important; min-height: 44px !important;
+        padding: 0 !important; margin: 0 8px 0 0 !important;
+    }
+    .katalog-detail-grid .k-d-val .btn:last-child { margin-right: 0 !important; }
+}
+
+/* =========================================================
+   3. HALAMAN LAPORAN (Export Data Katalog)
+   ========================================================= */
+
+/* --- Header seksi kolom --- */
+.columns-section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px;
+}
+.columns-section-head .columns-title { margin: 0; font-weight: 600; color: #495057; }
+.columns-section-head .columns-actions { display: flex; align-items: center; gap: 8px; }
+
+/* --- Tombol aksi export : gaya dasar desktop --- */
+.export-actions {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.export-clear {
+    background: #fff !important; border: 1px solid #e5e7eb !important;
+    color: #6b7280 !important; box-shadow: none !important;
+}
+.export-clear:hover { background: #f9fafb !important; color: #374151 !important; }
+
+/* Indikator accordion: disembunyikan di desktop (filter tetap terbuka lebar) */
+.filter-acc-head .acc-chevron,
+.filter-acc-head .acc-active-badge { display: none !important; }
+
+@media (max-width: 768px) {
+
+    .columns-section { padding: 14px !important; }
+    /* Bila sudah berada di dalam .card-body, jangan tambah padding ganda */
+    .card-body .columns-section { padding: 0 !important; }
+    .filter-section { padding: 14px !important; }
+
+    /* Header seksi: judul 1 baris, tombol baris baru di bawah */
+    .columns-section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .columns-section-head .columns-actions { width: 100%; justify-content: flex-start; }
+
+    /* 22 checkbox kolom -> Selectable Chips / Pills */
+    .columns-section .row {
+        display: flex !important; flex-wrap: wrap !important;
+        gap: 8px !important; margin: 0 !important;
+    }
+    .columns-section .row > [class*="col-"] {
+        flex: 0 0 auto !important; width: auto !important;
+        max-width: none !important; padding: 0 !important;
+    }
+    .columns-section .form-check {
+        display: inline-flex !important; align-items: center; gap: 6px;
+        padding: 9px 12px !important; margin: 0 !important;
+        border: 1px solid #e5e7eb; border-radius: 999px; background: #fff;
+        min-height: 40px; padding-left: 12px !important;
+    }
+    .columns-section .form-check-input {
+        position: static !important; margin: 0 !important; float: none !important;
+        width: 16px; height: 16px;
+    }
+    .columns-section .form-check-label { margin: 0 !important; font-size: .78rem; line-height: 1.2; }
+    .columns-section .form-check.chip-active {
+        background: #fff3ee; border-color: #FF6B35; color: #e85a24;
+    }
+    .columns-section .form-check.chip-active .form-check-label { color: #e85a24; font-weight: 600; }
+
+    /* Filter -> Accordion */
+    .filter-acc-head {
+        display: flex !important; align-items: center; gap: 8px;
+        cursor: pointer; margin-bottom: 12px !important; min-height: 32px;
+    }
+    .filter-acc-head .acc-chevron { display: inline-block !important; margin-left: auto; color: #94a3b8; transition: transform .2s ease; }
+    .filter-acc.open .filter-acc-head .acc-chevron { transform: rotate(180deg); }
+    .filter-acc-body { display: none; }
+    .filter-acc.open .filter-acc-body { display: block; }
+    .filter-acc-head .acc-active-badge {
+        display: none; font-size: .62rem; font-weight: 700; color: #fff;
+        background: #FF6B35; padding: 2px 8px; border-radius: 999px;
+        text-transform: uppercase; letter-spacing: .03em;
+    }
+    .filter-acc.filter-active { border-color: #ffd9c6 !important; background: #fffaf7 !important; }
+    .filter-acc.filter-active .acc-active-badge { display: inline-block !important; }
+
+    /* Tombol export: 2 kolom + clear full-width outline */
+    .export-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .export-actions .btn {
+        width: 100%; min-height: 48px;
+        padding-left: 8px !important; padding-right: 8px !important;
+        font-size: .85rem; gap: 6px;
+    }
+    .export-actions:not(.export-actions-4) .export-clear { grid-column: 1 / -1; }
+    /* Halaman dengan 4 tombol (Preview/Excel/PDF/Clear) -> rapat 2x2 */
+    .export-actions.export-actions-4 { grid-template-columns: 1fr 1fr; }
+    .export-actions.export-actions-4 .export-clear { grid-column: auto; }
+}
+
+/* =========================================================
+   4. LAPORAN AI  (explorer: sidebar tabel + area konten)
+   Tidak memakai .filter-section/.columns-section, jadi aturan
+   khusus ditulis di sini agar sidebar menumpuk di mobile.
+   ========================================================= */
+@media (max-width: 768px) {
+    .db-explorer {
+        flex-direction: column; height: auto; max-height: none;
+    }
+    .db-explorer .sidebar {
+        width: 100% !important; max-height: 210px;
+        border-right: 0; border-bottom: 1px solid #e0e0e0;
+    }
+    .db-explorer .main-content { min-width: 0; width: 100%; }
+
+    .ai-query-panel { padding: 12px; }
+    .ai-input { min-height: 44px; font-size: 16px; padding-right: 84px; }
+    .ai-button { padding: 8px 12px; font-size: .78rem; min-height: 34px; }
+
+    .query-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .query-tabs .nav-link { white-space: nowrap; padding: .65rem .85rem; }
+    .query-content { padding: 12px; overflow: visible; }
+
+    /* Baris info + tombol export menumpuk */
+    #data-tab > .d-flex {
+        flex-direction: column; align-items: stretch; gap: 8px;
+    }
+    #export-btn { width: 100%; min-height: 44px; margin: 0; }
+
+    .data-table-container { max-height: 340px; }
+    .data-table { min-width: 560px; }
+    .sql-editor { height: 160px; font-size: 16px; }
+}
+
+/* =========================================================
+   5. HALAMAN DAFTAR ANGGOTA  (SubModule/Keanggotaan/Anggota/Views/list.php)
+   Memakai kelas yang sama dengan Katalog (katalog-bulk-bar,
+   katalog-toolbar, katalog-detail-grid) sehingga cukup aturan tambahan.
+   ========================================================= */
+@media (max-width: 768px) {
+    /* Netralkan min-width paksaan agar tidak memaksa scroll horizontal */
+    .dataTables_scrollHead table,
+    .dataTables_scrollBody table { min-width: 0 !important; }
+
+    /* Foto anggota diperkecil agar baris lebih ringkas */
+    .anggota-foto { width: 56px !important; height: 56px !important; }
+    .anggota-foto img { width: 56px !important; height: 56px !important; }
+    .anggota-foto-actions .btn { padding: .15rem .35rem !important; font-size: .7rem; }
+    .anggota-nama { font-size: .82rem; }
+    .anggota-meta { font-size: .72rem; }
+
+    /* Bulk bar anggota: penuh lebar, tombol menumpuk (label lebih panjang) */
+    .katalog-bulk-bar.show.anggota-bulk-bar { flex-wrap: wrap; }
+    .anggota-bulk-bar .katalog-bulk-count {
+        display: block; width: 100%; text-align: center;
+        margin: 0 0 6px; padding-bottom: 6px;
+        border-bottom: 1px dashed #fed7aa;
+    }
+    .anggota-bulk-bar .btn { flex: 1 1 100%; min-height: 44px; }
+}

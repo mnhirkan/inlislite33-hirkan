@@ -1,0 +1,3439 @@
+/* ============================================================
+   Flymotion admin core theme — replica for Jendela.
+   Concatenated from inlislite.admin-zavier 1.1.2:
+     theme-runtime.css, theme.css, finexy.css, components.css,
+     submodule-layout.css, finexy-compat.css, finexy-datatable.css,
+     finexy-forms.css, finexy-legacy-override.css
+   Selector rewrite: [data-theme=admin_finexy|admin_zavier] -> [data-theme=finexy]
+   Applied on <body data-theme="finexy"> set by App\Views\layout\{main,katalog}.php
+   ============================================================ */
+
+/* ---- theme-runtime.css ---- */
+:root{--corporate-primary:#0D123F;--corporate-primary2:#336899;--corporate-secondary:#012169;--corporate-secondary2:#C7D4FD}
+
+/* ---- theme.css ---- */
+/**
+ * Admin Zavier
+ * A clean administration workspace layered on the shared INLISLite markup.
+ */
+body[data-theme="finexy"] {
+    --finexy-primary: #1f5fd6;
+    --finexy-primary-hover: #1749a6;
+    --finexy-primary-soft: #eaf1ff;
+    --finexy-accent: #0b847f;
+    --finexy-accent-soft: #e7f7f5;
+    --finexy-text: #15223b;
+    --finexy-muted: #66758b;
+    --finexy-border: #d8e2e8;
+    --finexy-surface: #ffffff;
+    --finexy-surface-muted: #f5f7fb;
+    --finexy-radius: 14px;
+    --finexy-control-height: 44px;
+    --finexy-focus-ring: 0 0 0 4px rgb(37 99 235 / 12%);
+    --finexy-sidebar-width: 264px;
+    --finexy-sidebar-collapsed-width: 76px;
+    background: #f3f6fb;
+    color: var(--finexy-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Central SubModule treatment. The main layout assigns .module-submodule to
+ * every controller below app/Modules/SubModule. */
+body[data-theme="finexy"].module-submodule {
+    --submodule-primary: #2563eb;
+    --submodule-primary-hover: #1d4ed8;
+    --submodule-primary-soft: #eff6ff;
+    --submodule-text: #172033;
+    --submodule-muted: #6b7890;
+    --submodule-border: #e1e7f0;
+    --submodule-row-border: #edf1f6;
+    --submodule-surface: #fff;
+    --submodule-surface-soft: #f7f9fc;
+}
+
+body[data-theme="finexy"].module-submodule .app-main__inner,
+body[data-theme="finexy"].module-submodule .member-page.app-main__inner {
+    width: min(100%, 1680px) !important;
+    max-width: 1680px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title,
+body[data-theme="finexy"].module-submodule .member-page .app-page-title {
+    margin: 0 0 20px !important;
+    padding: 20px 22px !important;
+    overflow: hidden;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 16px !important;
+    background: var(--submodule-surface) !important;
+    box-shadow: 0 8px 26px rgb(15 23 42 / 5%) !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-wrapper {
+    display: flex !important;
+    min-width: 0;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px 24px !important;
+    margin: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-heading,
+body[data-theme="finexy"].module-submodule .member-page .page-title-heading {
+    display: flex !important;
+    min-width: 0;
+    align-items: center !important;
+    gap: 14px !important;
+    color: var(--submodule-text) !important;
+    font-size: clamp(1.25rem, 1.5vw, 1.55rem) !important;
+    font-weight: 720 !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.25 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon,
+body[data-theme="finexy"].module-submodule .member-page .page-title-icon {
+    display: inline-flex !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid #d9e6fa !important;
+    border-radius: 13px !important;
+    background: var(--submodule-primary-soft) !important;
+    color: var(--submodule-primary) !important;
+    box-shadow: none !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon svg,
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon i {
+    width: 21px !important;
+    height: 21px !important;
+    margin: 0 !important;
+    color: currentColor !important;
+    stroke: currentColor !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-subheading {
+    margin: 5px 0 0 !important;
+    color: var(--submodule-muted) !important;
+    font-size: .82rem !important;
+    font-weight: 450 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.45 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-actions {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 9px 12px !important;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 10px !important;
+    background: var(--submodule-surface-soft) !important;
+    font-size: .76rem !important;
+    line-height: 1.35 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb-item,
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb-item a {
+    color: var(--submodule-muted) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb-item a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: var(--submodule-primary) !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb-item.active,
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb-item[aria-current="page"] {
+    color: #475569 !important;
+    font-weight: 680 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+body[data-theme="finexy"].module-submodule .nav-tabs-custom,
+body[data-theme="finexy"].module-submodule .body-tabs {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    margin: 0 0 18px !important;
+    padding: 5px !important;
+    overflow-x: auto;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 12px !important;
+    background: #f3f6fa !important;
+    list-style: none;
+    scrollbar-width: none;
+}
+
+body[data-theme="finexy"].module-submodule .nav-tabs-custom::-webkit-scrollbar,
+body[data-theme="finexy"].module-submodule .body-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+body[data-theme="finexy"].module-submodule .nav-tabs-custom a,
+body[data-theme="finexy"].module-submodule .body-tabs .nav-link {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 13px !important;
+    border: 0 !important;
+    border-radius: 9px !important;
+    color: #5e6b80 !important;
+    font-size: .79rem !important;
+    font-weight: 620 !important;
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+body[data-theme="finexy"].module-submodule .nav-tabs-custom a.active,
+body[data-theme="finexy"].module-submodule .body-tabs .nav-link.active {
+    background: #fff !important;
+    color: var(--submodule-primary) !important;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 8%) !important;
+}
+
+body[data-theme="finexy"].module-submodule .main-card.card,
+body[data-theme="finexy"].module-submodule .search-filter-card,
+body[data-theme="finexy"].module-submodule .member-page .main-card {
+    margin-bottom: 18px !important;
+    overflow: hidden;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 15px !important;
+    background: var(--submodule-surface) !important;
+    box-shadow: 0 7px 24px rgb(15 23 42 / 5%) !important;
+}
+
+body[data-theme="finexy"].module-submodule .main-card>.card-header,
+body[data-theme="finexy"].module-submodule .search-filter-card>.card-header,
+body[data-theme="finexy"].module-submodule .member-page .card-header {
+    display: flex !important;
+    min-height: 60px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 14px 18px !important;
+    border-bottom: 1px solid var(--submodule-border) !important;
+    border-radius: 0 !important;
+    background: #fbfcfe !important;
+    color: var(--submodule-text) !important;
+    font-size: .9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -.01em !important;
+    line-height: 1.35 !important;
+    text-transform: none !important;
+}
+
+body[data-theme="finexy"].module-submodule .main-card>.card-header>.header-icon,
+body[data-theme="finexy"].module-submodule .main-card>.card-header>svg,
+body[data-theme="finexy"].module-submodule .card-header-title>svg {
+    flex: 0 0 auto;
+    width: 19px !important;
+    height: 19px !important;
+    margin: 0 !important;
+    color: var(--submodule-primary) !important;
+    stroke: currentColor !important;
+}
+
+body[data-theme="finexy"].module-submodule .main-card>.card-body,
+body[data-theme="finexy"].module-submodule .search-filter-card>.card-body,
+body[data-theme="finexy"].module-submodule .member-page .card-body {
+    padding: 18px !important;
+}
+
+body[data-theme="finexy"].module-submodule .btn-actions-pane-right,
+body[data-theme="finexy"].module-submodule .card-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto !important;
+}
+
+body[data-theme="finexy"].module-submodule .submodule-filter-row {
+    grid-template-columns: minmax(220px, 1fr) minmax(160px, .42fr) auto minmax(150px, auto);
+    gap: 14px;
+}
+
+body[data-theme="finexy"].module-submodule .submodule-filter-row .form-group {
+    margin-bottom: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .member-bulk-actions,
+body[data-theme="finexy"].module-submodule .member-form-actions,
+body[data-theme="finexy"].module-submodule .form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_wrapper>.row:first-child {
+    align-items: center;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_wrapper>.row:last-child {
+    align-items: center;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_length label,
+body[data-theme="finexy"].module-submodule .dataTables_filter label {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    color: var(--submodule-muted) !important;
+    font-size: .78rem !important;
+    font-weight: 600 !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_filter input,
+body[data-theme="finexy"].module-submodule .dataTables_length select {
+    min-height: 40px !important;
+    margin: 0 !important;
+    border: 1px solid #d5deea !important;
+    border-radius: 9px !important;
+    background-color: #fff !important;
+    color: var(--submodule-text) !important;
+    font-size: .8rem !important;
+    box-shadow: none !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_filter input {
+    width: min(240px, 100%) !important;
+}
+
+body[data-theme="finexy"].module-submodule .finexy-table-scroll,
+body[data-theme="finexy"].module-submodule .table-responsive,
+body[data-theme="finexy"].module-submodule .dataTables_scrollBody {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    border-radius: 11px;
+    -webkit-overflow-scrolling: touch;
+}
+
+body[data-theme="finexy"].module-submodule table.dataTable,
+body[data-theme="finexy"].module-submodule table.table {
+    margin: 0 !important;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 11px !important;
+}
+
+body[data-theme="finexy"].module-submodule table.dataTable thead th,
+body[data-theme="finexy"].module-submodule table.table thead th {
+    padding: 12px 13px !important;
+    border-bottom: 1px solid var(--submodule-border) !important;
+    background: #f3f6fa !important;
+    color: #475569 !important;
+    font-size: .71rem !important;
+    font-weight: 720 !important;
+    letter-spacing: .025em !important;
+    line-height: 1.35 !important;
+    text-transform: uppercase !important;
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+
+body[data-theme="finexy"].module-submodule table.dataTable tbody td,
+body[data-theme="finexy"].module-submodule table.table tbody td {
+    padding: 12px 13px !important;
+    border-bottom: 1px solid var(--submodule-row-border) !important;
+    background: #fff;
+    color: #334155 !important;
+    font-size: .8rem !important;
+    line-height: 1.45 !important;
+    vertical-align: middle !important;
+}
+
+body[data-theme="finexy"].module-submodule table.dataTable tbody tr:hover td,
+body[data-theme="finexy"].module-submodule table.table tbody tr:hover td {
+    background: #f7faff !important;
+}
+
+body[data-theme="finexy"].module-submodule table.dataTable td .btn,
+body[data-theme="finexy"].module-submodule table.table td .btn {
+    min-width: 36px;
+    min-height: 36px !important;
+    margin: 2px !important;
+    padding: 7px 9px !important;
+    border-radius: 9px !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_info {
+    padding-top: 9px !important;
+    color: var(--submodule-muted) !important;
+    font-size: .76rem !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_paginate {
+    padding-top: 6px !important;
+}
+
+body[data-theme="finexy"].module-submodule .dataTables_paginate .pagination {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    body[data-theme="finexy"].module-submodule .submodule-filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    body[data-theme="finexy"].module-submodule .app-page-title,
+    body[data-theme="finexy"].module-submodule .member-page .app-page-title {
+        margin-bottom: 14px !important;
+        padding: 15px !important;
+        border-radius: 14px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .page-title-wrapper {
+        align-items: flex-start !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .page-title-heading {
+        width: 100%;
+        align-items: flex-start !important;
+        font-size: 1.16rem !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon {
+        flex-basis: 42px !important;
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .page-title-actions,
+    body[data-theme="finexy"].module-submodule .app-page-title nav[aria-label="breadcrumb"] {
+        width: 100%;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb {
+        width: 100%;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    body[data-theme="finexy"].module-submodule .main-card>.card-header,
+    body[data-theme="finexy"].module-submodule .search-filter-card>.card-header {
+        min-height: 56px !important;
+        align-items: flex-start !important;
+        flex-wrap: wrap;
+        padding: 13px 14px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .main-card>.card-body,
+    body[data-theme="finexy"].module-submodule .search-filter-card>.card-body {
+        padding: 14px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .submodule-filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-theme="finexy"].module-submodule .submodule-filter-actions .form-group,
+    body[data-theme="finexy"].module-submodule .submodule-filter-primary .form-group {
+        display: flex;
+        width: 100%;
+    }
+
+    body[data-theme="finexy"].module-submodule .submodule-filter-actions .btn,
+    body[data-theme="finexy"].module-submodule .submodule-filter-primary .btn {
+        flex: 1 1 auto;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_wrapper>.row:first-child>[class*="col-"],
+    body[data-theme="finexy"].module-submodule .dataTables_wrapper>.row:last-child>[class*="col-"] {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        text-align: left !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_filter,
+    body[data-theme="finexy"].module-submodule .dataTables_length,
+    body[data-theme="finexy"].module-submodule .dataTables_filter label {
+        width: 100%;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_filter label {
+        display: flex !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_filter input {
+        flex: 1;
+        width: 100% !important;
+        min-width: 0;
+        font-size: 16px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_length select {
+        font-size: 16px !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .dataTables_paginate .pagination {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body[data-theme="finexy"].module-submodule .btn-actions-pane-right {
+        width: 100%;
+        margin: 2px 0 0 !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .btn-actions-pane-right .btn {
+        flex: 1 1 auto;
+    }
+
+    body[data-theme="finexy"].module-submodule .member-bulk-actions .btn,
+    body[data-theme="finexy"].module-submodule .member-form-actions .btn {
+        flex: 1 1 calc(50% - 4px);
+    }
+}
+
+body[data-theme="finexy"] .top-header-finexy {
+    height: 76px;
+    padding: 0 28px;
+    border-bottom: 1px solid #e4eaf2;
+    background: rgb(255 255 255 / 94%);
+    box-shadow: 0 1px 0 rgb(15 23 42 / 3%);
+    backdrop-filter: blur(14px);
+}
+
+body[data-theme="finexy"] .header-brand {
+    gap: 13px;
+}
+
+body[data-theme="finexy"] .header-brand img {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    object-fit: contain;
+}
+
+body[data-theme="finexy"] .header-brand-text {
+    color: #111827;
+    font-size: 16px;
+    letter-spacing: -.01em;
+}
+
+body[data-theme="finexy"] .header-brand-tagline {
+    color: #8491a6;
+    font-size: 10px;
+    letter-spacing: .025em;
+}
+
+body[data-theme="finexy"] .header-clock {
+    padding-right: 18px;
+    border-right: 1px solid #e5eaf1;
+}
+
+body[data-theme="finexy"] .clock-time,
+body[data-theme="finexy"] .profile-name {
+    color: #1e293b;
+}
+
+body[data-theme="finexy"] .header-profile {
+    min-height: 48px;
+    padding: 5px 12px 5px 6px;
+    border-color: #e1e8f2;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body[data-theme="finexy"] .header-profile:hover {
+    border-color: #c8d7ee;
+    background: #f8fbff;
+}
+
+body[data-theme="finexy"] .profile-avatar {
+    background: #2563eb;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+}
+
+body[data-theme="finexy"] .app-layout {
+    margin-top: 76px;
+    min-height: calc(100vh - 76px);
+}
+
+body[data-theme="finexy"] .sidebar-finexy {
+    top: 76px;
+    width: var(--finexy-sidebar-width);
+    height: calc(100vh - 76px);
+    padding: 22px 14px 28px;
+    border-right: 0;
+    background: #111827;
+    box-shadow: 8px 0 26px rgb(15 23 42 / 8%);
+    scrollbar-color: #334155 transparent;
+}
+
+body[data-theme="finexy"] .sidebar-toggle-btn {
+    top: 104px;
+    left: calc(var(--finexy-sidebar-width) - 15px);
+    width: 30px;
+    height: 30px;
+    border: 3px solid #f3f6fb;
+    background: #fff;
+    color: #334155;
+    box-shadow: 0 5px 14px rgb(15 23 42 / 18%);
+}
+
+body[data-theme="finexy"] .sidebar-toggle-btn:hover {
+    background: #eaf1ff;
+}
+
+body[data-theme="finexy"] .sidebar-toggle-btn svg {
+    color: #334155;
+    stroke: #334155;
+}
+
+body[data-theme="finexy"] .nav-label-argon {
+    margin: 23px 12px 9px;
+    color: #718096;
+    font-size: 10px;
+    letter-spacing: .09em;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a {
+    min-height: 44px;
+    margin-bottom: 4px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #aab6c9;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a>svg:first-child,
+body[data-theme="finexy"] .nav-menu-argon>li>a>i:first-child {
+    color: #7f8da4;
+    stroke: currentColor;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a:hover {
+    border-color: rgb(148 163 184 / 12%);
+    background: #1d293b;
+    color: #f8fafc;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a:hover svg,
+body[data-theme="finexy"] .nav-menu-argon>li>a.active svg {
+    color: #fff;
+    stroke: #fff;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a.active {
+    border-color: rgb(96 165 250 / 35%);
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(37 99 235 / 24%);
+}
+
+body[data-theme="finexy"] .submenu-argon {
+    margin: 4px 0 8px 21px;
+    padding-left: 12px;
+    border-left: 1px solid #344154;
+}
+
+body[data-theme="finexy"] .submenu-argon li a {
+    min-height: 38px;
+    margin: 2px 0;
+    padding: 8px 11px;
+    color: #8f9db2;
+    border-radius: 9px;
+}
+
+body[data-theme="finexy"] .submenu-argon li a:hover {
+    background: #1d293b;
+    color: #dbeafe;
+}
+
+body[data-theme="finexy"] .submenu-argon li a.active {
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-weight: 650;
+}
+
+body[data-theme="finexy"] .submenu-argon li a.active svg {
+    color: #2563eb;
+    stroke: #2563eb;
+}
+
+body[data-theme="finexy"] .logout-section {
+    border-top-color: #2a3649;
+}
+
+body[data-theme="finexy"] .logout-section a {
+    color: #fda4af !important;
+}
+
+body[data-theme="finexy"] .logout-section a:hover {
+    background: rgb(190 18 60 / 15%) !important;
+}
+
+body[data-theme="finexy"] .main-content {
+    margin-left: var(--finexy-sidebar-width);
+    width: calc(100% - var(--finexy-sidebar-width));
+    min-height: calc(100vh - 76px);
+    padding: 28px clamp(20px, 2.6vw, 42px) 38px;
+}
+
+body[data-theme="finexy"] .app-main__inner {
+    width: min(100%, 1680px);
+    margin: 0 auto;
+    padding: 0;
+}
+
+body[data-theme="finexy"] .app-page-title {
+    margin: 0 0 22px;
+    padding: 22px 24px;
+    border: 1px solid #e0e7f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(15 23 42 / 5%);
+}
+
+body[data-theme="finexy"] .page-title-wrapper {
+    min-width: 0;
+    gap: 20px;
+}
+
+body[data-theme="finexy"] .page-title-heading {
+    min-width: 0;
+    color: #162033;
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    font-weight: 720;
+    letter-spacing: -.025em;
+}
+
+body[data-theme="finexy"] .page-title-icon {
+    width: 48px;
+    height: 48px;
+    margin-right: 16px;
+    border: 0;
+    border-radius: 14px;
+    background: #eaf2ff;
+    color: #2563eb;
+    box-shadow: none;
+}
+
+body[data-theme="finexy"] .page-title-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+body[data-theme="finexy"] .page-title-subheading {
+    margin-top: 5px;
+    color: #7b879b;
+    font-size: .84rem;
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+body[data-theme="finexy"] .breadcrumb {
+    gap: 4px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #e1e7f0;
+    border-radius: 11px;
+    background: #f8fafc;
+    font-size: .78rem;
+}
+
+body[data-theme="finexy"] .breadcrumb-item a {
+    color: #2563eb;
+}
+
+body[data-theme="finexy"] .breadcrumb-item.active {
+    color: #526078;
+    font-weight: 600;
+}
+
+body[data-theme="finexy"] .card,
+body[data-theme="finexy"] .main-card {
+    border: 1px solid #e1e7f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(15 23 42 / 5%);
+}
+
+body[data-theme="finexy"] .card-header {
+    min-height: 66px;
+    padding: 16px 22px;
+    border-bottom: 1px solid #e8edf4;
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    color: #172033;
+}
+
+body[data-theme="finexy"] .card-header-title,
+body[data-theme="finexy"] .card-title {
+    color: #172033;
+    font-size: .94rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+body[data-theme="finexy"] .card-body {
+    padding: 22px;
+}
+
+body[data-theme="finexy"] .btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: .82rem;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+body[data-theme="finexy"] .btn-primary,
+body[data-theme="finexy"] .btn-info {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+body[data-theme="finexy"] .btn-primary:hover,
+body[data-theme="finexy"] .btn-info:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+
+body[data-theme="finexy"] .btn-success {
+    border-color: #059669;
+    background: #059669;
+}
+
+body[data-theme="finexy"] .btn-danger {
+    border-color: #e11d48;
+    background: #e11d48;
+}
+
+body[data-theme="finexy"] .form-control,
+body[data-theme="finexy"] .custom-select,
+body[data-theme="finexy"] select,
+body[data-theme="finexy"] input[type="text"],
+body[data-theme="finexy"] input[type="email"],
+body[data-theme="finexy"] input[type="password"],
+body[data-theme="finexy"] input[type="number"],
+body[data-theme="finexy"] input[type="date"],
+body[data-theme="finexy"] textarea {
+    min-height: 44px;
+    border: 1px solid #d8e1ed;
+    border-radius: 10px;
+    background: #fff;
+    color: #1e293b;
+    font-size: .875rem;
+}
+
+body[data-theme="finexy"] textarea {
+    min-height: 110px;
+}
+
+body[data-theme="finexy"] .form-control:focus,
+body[data-theme="finexy"] .custom-select:focus,
+body[data-theme="finexy"] select:focus,
+body[data-theme="finexy"] input:focus,
+body[data-theme="finexy"] textarea:focus {
+    border-color: #7aa7f8;
+    outline: 0;
+    box-shadow: var(--finexy-focus-ring);
+}
+
+body[data-theme="finexy"] label,
+body[data-theme="finexy"] .form-label {
+    color: #344054;
+    font-size: .82rem;
+    font-weight: 620;
+}
+
+body[data-theme="finexy"] .select2-container--default .select2-selection--single,
+body[data-theme="finexy"] .select2-container--default .select2-selection--multiple {
+    min-height: 44px;
+    border-color: #d8e1ed;
+    border-radius: 10px;
+}
+
+body[data-theme="finexy"] .tox-tinymce,
+body[data-theme="finexy"] .note-editor,
+body[data-theme="finexy"] .dropzone {
+    border: 1px solid #d8e1ed !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+body[data-theme="finexy"] .table-responsive,
+body[data-theme="finexy"] .finexy-table-scroll,
+body[data-theme="finexy"] .dataTables_scroll {
+    border-radius: 12px;
+}
+
+body[data-theme="finexy"] table.dataTable,
+body[data-theme="finexy"] .table {
+    width: 100% !important;
+    border: 1px solid #dfe6ef;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+body[data-theme="finexy"] table.dataTable thead th,
+body[data-theme="finexy"] .table thead th {
+    padding: 13px 14px;
+    border-top: 0;
+    border-bottom: 1px solid #dbe4ef;
+    background: #f4f7fb;
+    color: #475569;
+    font-size: .75rem;
+    font-weight: 720;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+body[data-theme="finexy"] table.dataTable tbody td,
+body[data-theme="finexy"] .table tbody td {
+    padding: 13px 14px;
+    border-top: 0;
+    border-bottom: 1px solid #edf1f6;
+    color: #334155;
+    font-size: .82rem;
+    vertical-align: middle;
+}
+
+body[data-theme="finexy"] table.dataTable tbody tr:last-child td,
+body[data-theme="finexy"] .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body[data-theme="finexy"] table.dataTable tbody tr:hover,
+body[data-theme="finexy"] .table-hover tbody tr:hover {
+    background: #f7faff;
+}
+
+body[data-theme="finexy"] .dataTables_wrapper .dataTables_filter input,
+body[data-theme="finexy"] .dataTables_wrapper .dataTables_length select {
+    min-height: 40px;
+    border-color: #d8e1ed;
+    border-radius: 10px;
+}
+
+body[data-theme="finexy"] .pagination .page-link,
+body[data-theme="finexy"] .dataTables_paginate>.paginate_button,
+body[data-theme="finexy"] .dataTables_paginate>span>.paginate_button {
+    min-width: 38px;
+    min-height: 38px;
+    border-color: #dbe3ee;
+    border-radius: 9px;
+    color: #526078;
+}
+
+body[data-theme="finexy"] .pagination .page-item.active .page-link,
+body[data-theme="finexy"] .dataTables_paginate .paginate_button.current {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+body[data-theme="finexy"] .alert {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+body[data-theme="finexy"] .modal-content {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 24%);
+}
+
+body[data-theme="finexy"] .modal-header,
+body[data-theme="finexy"] .modal-footer {
+    border-color: #e8edf4;
+}
+
+body[data-theme="finexy"] .badge {
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-weight: 650;
+}
+
+body[data-theme="finexy"] .footer-finexy {
+    margin-left: var(--finexy-sidebar-width);
+    padding: 18px 30px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #8491a6;
+}
+
+body[data-theme="finexy"] .footer-finexy a {
+    color: #2563eb;
+}
+
+body[data-theme="finexy"].sidebar-collapsed .sidebar-finexy {
+    width: var(--finexy-sidebar-collapsed-width);
+    padding-inline: 10px;
+}
+
+body[data-theme="finexy"].sidebar-collapsed .main-content,
+body[data-theme="finexy"].sidebar-collapsed .footer-finexy {
+    width: calc(100% - var(--finexy-sidebar-collapsed-width));
+    margin-left: var(--finexy-sidebar-collapsed-width);
+}
+
+body[data-theme="finexy"].sidebar-collapsed .sidebar-toggle-btn {
+    left: calc(var(--finexy-sidebar-collapsed-width) - 15px);
+}
+
+@media (max-width: 991.98px) {
+    body[data-theme="finexy"] .top-header-finexy {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    body[data-theme="finexy"] .app-layout {
+        margin-top: 68px;
+    }
+
+    body[data-theme="finexy"] .sidebar-finexy {
+        top: 68px;
+        width: min(86vw, 300px);
+        height: calc(100vh - 68px);
+        box-shadow: 18px 0 45px rgb(15 23 42 / 28%);
+    }
+
+    body[data-theme="finexy"] .main-content,
+    body[data-theme="finexy"].sidebar-collapsed .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 16px 30px;
+    }
+
+    body[data-theme="finexy"] .footer-finexy,
+    body[data-theme="finexy"].sidebar-collapsed .footer-finexy {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    body[data-theme="finexy"] .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-color: #dce4ef;
+        border-radius: 11px;
+    }
+
+    body[data-theme="finexy"] .sidebar-toggle-btn {
+        display: none;
+    }
+
+    body[data-theme="finexy"] .header-clock,
+    body[data-theme="finexy"] .profile-info,
+    body[data-theme="finexy"] .header-brand-tagline {
+        display: none;
+    }
+
+    body[data-theme="finexy"] .app-page-title {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    body[data-theme="finexy"] .page-title-wrapper {
+        align-items: flex-start;
+    }
+
+    body[data-theme="finexy"] .page-title-actions {
+        width: 100%;
+    }
+
+    body[data-theme="finexy"] .breadcrumb {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body[data-theme="finexy"] .header-brand-text {
+        max-width: 44vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    body[data-theme="finexy"] .header-profile {
+        min-height: 42px;
+        padding: 3px;
+        border: 0;
+        background: transparent;
+    }
+
+    body[data-theme="finexy"] .profile-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    body[data-theme="finexy"] .app-page-title {
+        margin-bottom: 16px;
+    }
+
+    body[data-theme="finexy"] .page-title-heading {
+        align-items: flex-start;
+        font-size: 1.2rem;
+    }
+
+    body[data-theme="finexy"] .page-title-icon {
+        width: 42px;
+        height: 42px;
+        margin-right: 12px;
+        border-radius: 12px;
+    }
+
+    body[data-theme="finexy"] .card,
+    body[data-theme="finexy"] .main-card {
+        border-radius: 15px;
+    }
+
+    body[data-theme="finexy"] .card-header,
+    body[data-theme="finexy"] .card-body {
+        padding: 16px;
+    }
+
+    body[data-theme="finexy"] .card-header {
+        min-height: 58px;
+    }
+
+    body[data-theme="finexy"] .btn {
+        min-height: 42px;
+    }
+
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_filter,
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_length,
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_filter label {
+        width: 100%;
+    }
+
+    body[data-theme="finexy"] .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    body[data-theme="finexy"] table.dataTable thead th,
+    body[data-theme="finexy"] table.dataTable tbody td,
+    body[data-theme="finexy"] .table thead th,
+    body[data-theme="finexy"] .table tbody td {
+        padding: 11px 12px;
+    }
+}
+
+/* Admin Zavier signature: navy workspace with cobalt and teal wayfinding. */
+body[data-theme="finexy"] {
+    background:
+        linear-gradient(90deg, rgb(21 34 59 / 1.8%) 1px, transparent 1px) 0 0 / 80px 80px,
+        #f2f6f8;
+}
+
+body[data-theme="finexy"] .top-header-finexy {
+    position: fixed;
+    border-bottom-color: #d3dfe5;
+    background: rgb(255 255 252 / 95%);
+}
+
+body[data-theme="finexy"] .top-header-finexy::after {
+    position: absolute;
+    right: 28px;
+    bottom: -1px;
+    width: 66px;
+    height: 3px;
+    background: var(--finexy-accent);
+    content: "";
+}
+
+body[data-theme="finexy"] .header-brand img {
+    border-radius: 0;
+    background: transparent;
+}
+
+body[data-theme="finexy"] .profile-avatar {
+    background: #15223b;
+    box-shadow: inset 0 -4px 0 var(--finexy-accent);
+}
+
+body[data-theme="finexy"] .sidebar-finexy {
+    background: #142038;
+    box-shadow: 10px 0 30px rgb(20 32 56 / 12%);
+}
+
+body[data-theme="finexy"] .sidebar-finexy::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--finexy-primary) 0 72%, var(--finexy-accent) 72%);
+    content: "";
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a {
+    border-radius: 11px 5px 11px 11px;
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a.active {
+    position: relative;
+    border-color: rgb(96 165 250 / 30%);
+    background: #1f5fd6;
+    box-shadow: 0 8px 20px rgb(15 31 57 / 28%);
+}
+
+body[data-theme="finexy"] .nav-menu-argon>li>a.active::after {
+    position: absolute;
+    top: 9px;
+    right: -1px;
+    bottom: 9px;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+    background: #4dd3ca;
+    content: "";
+}
+
+body[data-theme="finexy"] .submenu-argon li a.active {
+    border-radius: 9px 4px 9px 9px;
+    background: var(--finexy-accent-soft);
+    color: #08756f;
+}
+
+body[data-theme="finexy"] .submenu-argon li a.active svg {
+    color: var(--finexy-accent);
+    stroke: var(--finexy-accent);
+}
+
+body[data-theme="finexy"] .main-content {
+    background: transparent;
+}
+
+body[data-theme="finexy"] .app-page-title {
+    position: relative;
+    overflow: hidden;
+    border-color: #d9e4e9;
+    border-radius: 17px 6px 17px 17px;
+    background: #fffefa;
+}
+
+body[data-theme="finexy"] .app-page-title::before {
+    position: absolute;
+    top: 20%;
+    bottom: 20%;
+    left: 0;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--finexy-accent);
+    content: "";
+}
+
+body[data-theme="finexy"] .page-title-icon {
+    position: relative;
+    border-radius: 13px 5px 13px 13px;
+    background: var(--finexy-primary-soft);
+}
+
+body[data-theme="finexy"] .page-title-icon::after {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--finexy-accent);
+    content: "";
+}
+
+body[data-theme="finexy"] .breadcrumb {
+    border-color: #d8e3e8;
+    border-radius: 11px 4px 11px 11px;
+    background: #f5f9f9;
+}
+
+body[data-theme="finexy"] .breadcrumb-item a {
+    color: var(--finexy-primary);
+}
+
+body[data-theme="finexy"] .card,
+body[data-theme="finexy"] .main-card {
+    position: relative;
+    border-color: #dbe4e9;
+    border-radius: 16px 6px 16px 16px;
+    background: #fff;
+    box-shadow: 0 9px 26px rgb(21 34 59 / 5%);
+}
+
+body[data-theme="finexy"] .main-card::before,
+body[data-theme="finexy"] .search-filter-card::before {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 22px;
+    width: 46px;
+    height: 3px;
+    background: var(--finexy-accent);
+    content: "";
+}
+
+body[data-theme="finexy"] .card-header {
+    border-bottom-color: #e4ecef;
+    background: #fffefa;
+}
+
+body[data-theme="finexy"] .card-header-title::before {
+    width: 3px;
+    height: 18px;
+    flex: 0 0 3px;
+    border-radius: 3px;
+    background: var(--finexy-accent);
+    content: "";
+}
+
+body[data-theme="finexy"] .btn {
+    border-radius: 10px 4px 10px 10px;
+}
+
+body[data-theme="finexy"] .btn-primary,
+body[data-theme="finexy"] .btn-info {
+    border-color: var(--finexy-primary);
+    background: var(--finexy-primary);
+    box-shadow: 0 6px 13px rgb(31 95 214 / 15%);
+}
+
+body[data-theme="finexy"] .btn-success {
+    border-color: #0d918a;
+    background: #0d918a;
+}
+
+body[data-theme="finexy"] .form-control,
+body[data-theme="finexy"] .custom-select,
+body[data-theme="finexy"] select,
+body[data-theme="finexy"] input[type="text"],
+body[data-theme="finexy"] input[type="email"],
+body[data-theme="finexy"] input[type="password"],
+body[data-theme="finexy"] input[type="number"],
+body[data-theme="finexy"] input[type="date"],
+body[data-theme="finexy"] textarea {
+    border-color: #cfdae1;
+    border-radius: 10px 4px 10px 10px;
+    background: #fffefa;
+}
+
+body[data-theme="finexy"] .form-control:focus,
+body[data-theme="finexy"] .custom-select:focus,
+body[data-theme="finexy"] select:focus,
+body[data-theme="finexy"] input:focus,
+body[data-theme="finexy"] textarea:focus {
+    border-color: var(--finexy-accent);
+    box-shadow: 0 0 0 4px rgb(16 161 154 / 12%);
+}
+
+body[data-theme="finexy"] table.dataTable,
+body[data-theme="finexy"] .table {
+    border-color: #d9e4e8;
+    border-radius: 12px 4px 12px 12px;
+}
+
+body[data-theme="finexy"] table.dataTable thead th,
+body[data-theme="finexy"] .table thead th {
+    border-bottom-color: #d2e0e5;
+    background: #edf3f5;
+    color: #34455e;
+}
+
+body[data-theme="finexy"] table.dataTable tbody tr:hover td,
+body[data-theme="finexy"] .table-hover tbody tr:hover td {
+    background: #f2faf9 !important;
+}
+
+body[data-theme="finexy"] .pagination .page-item.active .page-link,
+body[data-theme="finexy"] .dataTables_paginate .paginate_button.current {
+    border-color: var(--finexy-primary);
+    background: var(--finexy-primary);
+    box-shadow: inset 0 -3px 0 var(--finexy-accent);
+}
+
+body[data-theme="finexy"] .badge-success,
+body[data-theme="finexy"] .bg-success {
+    background-color: #0d918a !important;
+}
+
+body[data-theme="finexy"] .tox-tinymce,
+body[data-theme="finexy"] .note-editor,
+body[data-theme="finexy"] .dropzone {
+    border-radius: 12px 4px 12px 12px !important;
+}
+
+body[data-theme="finexy"] .footer-finexy {
+    border-top-color: #d6e1e6;
+    background: #f6f9fa;
+}
+
+body[data-theme="finexy"] .footer-finexy a {
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--finexy-accent);
+}
+
+@media (max-width: 991.98px) {
+    body[data-theme="finexy"] .top-header-finexy::after {
+        right: 16px;
+    }
+
+    body[data-theme="finexy"] .sidebar-finexy {
+        box-shadow: 18px 0 42px rgb(20 32 56 / 26%);
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    body[data-theme="finexy"] .app-page-title,
+    body[data-theme="finexy"] .card,
+    body[data-theme="finexy"] .main-card {
+        border-radius: 14px 5px 14px 14px;
+    }
+}
+
+/* Unified Neat Styling for all Modules & Submodules in finexy */
+
+/* Global Back Button matching the modern layout */
+body[data-theme="finexy"] .global-back-nav .btn-back-global {
+    display: inline-flex !important;
+    align-items: center !important;
+    background-color: #f1f5f9 !important;
+    color: #3b82f6 !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    border: none !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: background-color 0.2s !important;
+    box-shadow: none !important;
+    margin-bottom: 12px !important;
+}
+
+body[data-theme="finexy"] .global-back-nav .btn-back-global:hover {
+    background-color: #e2e8f0 !important;
+}
+
+/* Hide the old teal vertical line on app-page-title for all modules */
+body[data-theme="finexy"].module-submodule .app-page-title::before {
+    display: none !important;
+}
+
+/* Ensure app-page-title has the clean white card look everywhere in modules */
+body[data-theme="finexy"].module-submodule .app-page-title {
+    background: #ffffff !important;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+    padding: 18px 22px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Ensure breadcrumbs have the neat pill look everywhere */
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb {
+    padding: 8px 12px !important;
+    border: 1px solid var(--submodule-border) !important;
+    border-radius: 8px !important;
+    background: var(--submodule-surface-soft) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Uniform Icon Box styling for all modules */
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon {
+    border-radius: 12px !important;
+    background: #eff6ff !important;
+    border: 1px solid #dbeafe !important;
+    color: #2563eb !important;
+    box-shadow: none !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-icon::after {
+    display: none !important;
+}
+
+/* Desktop layout overrides for app-page-title */
+@media (min-width: 992px) {
+    body[data-theme="finexy"].module-submodule .app-page-title {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    body[data-theme="finexy"].module-submodule .app-page-title .page-title-actions {
+        width: auto !important;
+        margin-left: auto;
+    }
+}
+
+/* Ensure breadcrumbs have the neat pill look everywhere matching the screenshot */
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb {
+    padding: 8px 16px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 20px !important;
+    background: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb .breadcrumb-item {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb .breadcrumb-item a {
+    color: #3b82f6 !important;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb .breadcrumb-item.active {
+    color: #64748b !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .breadcrumb .breadcrumb-item+.breadcrumb-item::before {
+    content: "/";
+    color: #cbd5e1;
+    padding: 0 8px;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-heading {
+    color: #1e293b !important;
+    font-weight: 700 !important;
+}
+
+body[data-theme="finexy"].module-submodule .app-page-title .page-title-subheading {
+    color: #94a3b8 !important;
+    font-weight: 400 !important;
+    margin-top: 2px !important;
+}
+
+body[data-theme="finexy"] .app-page-title .page-title-wrapper {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
+
+body[data-theme="finexy"] .app-page-title .page-title-heading {
+    flex: 0 0 auto !important;
+}
+
+body[data-theme="finexy"] .app-page-title .page-title-actions {
+    margin-left: auto !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+}
+
+@media (max-width: 767.98px) {
+    body[data-theme="finexy"] .app-page-title .page-title-wrapper {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    body[data-theme="finexy"] .app-page-title .page-title-actions {
+        margin-left: 0 !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| Reservation Number Column Width Extension
+|--------------------------------------------------------------------------
+*/
+body[data-theme="finexy"] .member-services-reservations .reservation-code-column,
+body[data-theme="finexy"] .member-services-reservations .reservation-code {
+    min-width: 350px !important;
+    width: 350px !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Mobile Viewport & Touch Lock: Prevent Page Wobble and Pinch-to-Zoom
+| Strictly fits device mobile pixels for all app/Modules & app/Modules/SubModule
+|--------------------------------------------------------------------------
+*/
+html {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-x: none !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+}
+
+body[data-theme="finexy"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    margin: 0 !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-x: none !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+body[data-theme="finexy"] .top-header-finexy {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+body[data-theme="finexy"] .app-layout {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+body[data-theme="finexy"] .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+}
+
+body[data-theme="finexy"] .app-main__inner,
+body[data-theme="finexy"].module-submodule .app-main__inner,
+body[data-theme="finexy"].system-module .app-main__inner,
+body[data-theme="finexy"].module-membership .app-main__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 991.98px) {
+    body[data-theme="finexy"] .main-content,
+    body[data-theme="finexy"].sidebar-collapsed .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        padding: 16px 12px 28px !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    body[data-theme="finexy"] .app-main__inner {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: hidden !important;
+        padding: 0 !important;
+    }
+
+    /* Prevent Bootstrap negative margin blowout */
+    body[data-theme="finexy"] .app-main__inner .row,
+    body[data-theme="finexy"] .main-content .row,
+    body[data-theme="finexy"] .card-body .row,
+    body[data-theme="finexy"] .dataTables_wrapper > .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Cards strict bounds */
+    body[data-theme="finexy"] .card,
+    body[data-theme="finexy"] .main-card,
+    body[data-theme="finexy"] .search-filter-card {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    body[data-theme="finexy"] .card-body {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 14px 12px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: contain !important;
+    }
+
+    /* Keep hidden offscreen sidebar from triggering page scroll width */
+    body[data-theme="finexy"] .sidebar-finexy:not(.open) {
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+    body[data-theme="finexy"] .sidebar-finexy.open {
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    /* Breadcrumbs scroll horizontally inside without expanding page */
+    body[data-theme="finexy"] .breadcrumb {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+        overscroll-behavior-x: contain !important;
+        touch-action: pan-x pan-y !important;
+    }
+}
+
+/* Isolated Component Horizontal Scrolling: Never chain to body */
+body[data-theme="finexy"] .table-responsive,
+body[data-theme="finexy"] .dataTables_wrapper,
+body[data-theme="finexy"] .finexy-table-scroll,
+body[data-theme="finexy"] .submodule-scroll,
+body[data-theme="finexy"] .nav-tabs,
+body[data-theme="finexy"] [data-touch-scroll="horizontal"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y !important;
+    overscroll-behavior-x: contain !important;
+}
+
+body[data-theme="finexy"] .form-control,
+body[data-theme="finexy"] .form-select,
+body[data-theme="finexy"] .select2-container,
+body[data-theme="finexy"] .custom-select {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ---- finexy.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/**
+ * INLISLite Theme by Ramadian T Laksana
+ * Location: public/themes/finexy/css/finexy.css
+ */
+
+:root {
+    --finexy-primary: #1c64f2;
+    --finexy-primary-hover: #164fc4;
+    --finexy-primary-soft: #edf4ff;
+    --finexy-text: #24344b;
+    --finexy-muted: #64748b;
+    --finexy-border: #d8e2ef;
+    --finexy-surface: #ffffff;
+    --finexy-surface-muted: #f6f8fc;
+    --finexy-radius: 10px;
+    --finexy-control-height: 42px;
+    --finexy-focus-ring: 0 0 0 3px rgb(28 100 242 / 16%);
+    --finexy-sidebar-width: 280px;
+    --finexy-sidebar-collapsed-width: 70px;
+}
+
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    background-color: #faf9f7;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+}
+
+/* ===== Top Header ===== */
+.top-header-finexy {
+    background: white;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #f0ece8;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.header-brand-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.header-brand-text {
+    font-weight: 700;
+    font-size: 18px;
+    color: #1f2937;
+}
+
+.header-brand-tagline {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.header-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #faf9f7;
+    border: 1px solid #f0ece8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.2s ease;
+}
+
+.header-icon-btn:hover {
+    background: #f0ece8;
+    color: #374151;
+}
+
+/* ===== Header Clock ===== */
+.header-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 15px;
+    color: #4b5563;
+}
+
+.clock-date {
+    font-size: 11px;
+    font-weight: 500;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.clock-time {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    background: #faf9f7;
+    border: 1px solid #f0ece8;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+}
+
+.header-profile:hover {
+    background: #f0ece8;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1565c0, #d14d1f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.profile-role {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* ===== App Layout ===== */
+.app-layout {
+    display: flex;
+    margin-top: 70px;
+    min-height: calc(100vh - 70px);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+/* ===== Sidebar  ===== */
+.sidebar-finexy {
+    width: var(--finexy-sidebar-width);
+    background: white;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    padding: 20px 15px;
+    overflow-y: auto;
+    border-right: 1px solid #f0ece8;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    flex: 1;
+    min-width: 0; /* Mencegah flex item melar melebihi layar karena konten panjang */
+    margin-left: var(--finexy-sidebar-width);
+    padding: 30px 40px;
+    min-height: calc(100vh - 70px);
+    transition: margin-left 0.3s ease;
+    width: calc(100% - var(--finexy-sidebar-width));
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* ===== Footer ===== */
+.footer-finexy {
+    padding: 20px 40px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13px;
+    border-top: 1px solid #f0ece8;
+    background: white;
+    margin-left: var(--finexy-sidebar-width);
+}
+
+.footer-finexy a {
+    color: #1565c0;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* ===== Mobile Toggle Button ===== */
+.mobile-menu-toggle {
+    display: none;
+    background: white;
+    border: 1px solid #f0ece8;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #374151;
+    font-size: 18px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+    .sidebar-finexy {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-finexy:not(.open) {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .sidebar-finexy.open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    .footer-finexy {
+        margin-left: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .top-header-finexy {
+        padding: 0 15px;
+    }
+
+    .header-brand-text,
+    .header-brand-tagline {
+        display: none;
+    }
+
+    .profile-info {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .header-brand-text {
+        font-size: 16px;
+    }
+}
+
+/* ===== Sidebar Collapsed ===== */
+body.sidebar-collapsed .sidebar-finexy {
+    width: var(--finexy-sidebar-collapsed-width);
+    padding: 20px 10px;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: var(--finexy-sidebar-collapsed-width);
+    width: calc(100% - var(--finexy-sidebar-collapsed-width));
+}
+
+body.sidebar-collapsed .footer-finexy {
+    margin-left: var(--finexy-sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .menu-section-title,
+body.sidebar-collapsed .nav-menu-finexy span {
+    display: none;
+}
+
+body.sidebar-collapsed .nav-menu-finexy li a {
+    justify-content: center;
+    padding: 12px;
+}
+
+/* ---- components.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/**
+ * Finexy Theme — Component Styles
+ * Sidebar navigation, submenu, toggle button, tooltips
+ * 
+ * Location: public/themes/finexy/css/components.css
+ */
+
+/* ===== Sidebar ===== */
+.sidebar-finexy {
+    width: var(--finexy-sidebar-width);
+    background: white;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    padding: 20px 15px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid #f0ece8;
+    z-index: 100;
+    transition: width 0.3s ease, padding 0.3s ease;
+}
+
+/* ===== Sidebar Toggle Button ===== */
+.sidebar-toggle-btn {
+    position: fixed;
+    top: 140px;
+    left: calc(var(--finexy-sidebar-width) - 14px);
+    width: 28px;
+    height: 28px;
+    background: #1c64f2;
+    border: 3px solid #faf9f7;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    transition: left 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: #0b5ed7;
+}
+
+.sidebar-toggle-btn i,
+.sidebar-toggle-btn svg {
+    width: 14px;
+    height: 14px;
+    color: white;
+    stroke: white;
+    transition: transform 0.3s ease;
+}
+
+body.sidebar-collapsed .sidebar-toggle-btn {
+    left: calc(var(--finexy-sidebar-collapsed-width) - 14px);
+}
+
+body.sidebar-collapsed .sidebar-toggle-btn i,
+body.sidebar-collapsed .sidebar-toggle-btn svg {
+    transform: rotate(180deg);
+}
+
+/* ===== Nav Section Label ===== */
+.nav-label-argon {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin: 20px 0 10px 12px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s ease;
+}
+
+/* ===== Navigation Menu ===== */
+.nav-menu-argon,
+.submenu-argon {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu-argon>li {
+    position: relative;
+}
+
+.nav-menu-argon>li>a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: #67748e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.nav-menu-argon>li>a>span {
+    flex: 1;
+}
+
+.nav-menu-argon>li>a>.badge-loan-count {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 24px;
+    height: 24px;
+    margin-left: auto;
+    padding: 0 7px;
+    color: #fff;
+    border-radius: 999px;
+    background: #1c64f2;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.nav-menu-argon>li>a.active>.badge-loan-count {
+    background: rgba(255, 255, 255, .3);
+}
+
+.nav-menu-argon>li>a:hover {
+    background: #e7f1ff;
+    color: #374151;
+}
+
+.nav-menu-argon>li>a.active {
+    background: #1c64f2;
+    color: white;
+    box-shadow: 0 4px 10px rgba(28, 100, 242, 0.2);
+}
+
+.nav-menu-argon>li>a>i:first-child,
+.nav-menu-argon>li>a>svg:first-child {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #67748e;
+    transition: all 0.2s ease;
+}
+
+.nav-menu-argon>li>a.active>i:first-child,
+.nav-menu-argon>li>a.active>svg:first-child {
+    color: white;
+    stroke: white;
+}
+
+.caret {
+    margin-left: auto;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    flex-shrink: 0;
+    color: #9ca3af !important;
+    transition: transform 0.3s ease;
+}
+
+.has-submenu.open>a .caret {
+    transform: rotate(180deg);
+}
+
+.menu-badge-count {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 20px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+}
+
+.nav-menu-argon>li>a>.menu-badge-count {
+    margin-left: auto !important;
+    margin-right: 8px !important;
+}
+
+.submenu-argon li a .menu-badge-count {
+    margin-left: auto !important;
+}
+
+.submenu-argon {
+    max-height: 0;
+    overflow: hidden;
+    margin-left: 24px;
+    padding-left: 16px;
+    border-left: 2px solid #e0e6ed;
+    transition: max-height 0.3s ease-out;
+}
+
+.submenu-argon li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    padding: 9px 12px;
+    color: #8392ab;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.submenu-argon li a i,
+.submenu-argon li a svg {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    flex-shrink: 0;
+    color: #8392ab;
+    opacity: 0.8;
+}
+
+.submenu-argon li a:hover {
+    color: #0d6efd;
+    background: #e7f1ff;
+}
+
+.submenu-argon li a:hover i,
+.submenu-argon li a:hover svg {
+    color: #0d6efd;
+}
+
+.submenu-argon li a.active {
+    color: white;
+    background: #0d6efd;
+}
+
+.submenu-argon li a.active i,
+.submenu-argon li a.active svg {
+    color: white;
+}
+
+.has-submenu.open>.submenu-argon {
+    max-height: 500px;
+}
+
+/* ===== Logout Section ===== */
+.logout-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #f0ece8;
+}
+
+.logout-section a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: #dc2626 !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.logout-section a:hover {
+    background: #fef2f2 !important;
+}
+
+.logout-section a i,
+.logout-section a svg {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    color: #dc2626;
+}
+
+/* ===== Collapsed State ===== */
+body.sidebar-collapsed .sidebar-finexy {
+    width: var(--finexy-sidebar-collapsed-width);
+    padding: 20px 10px;
+}
+
+body.sidebar-collapsed .nav-label-argon {
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+body.sidebar-collapsed .nav-menu-argon>li>a {
+    justify-content: center;
+    padding: 14px;
+    gap: 0;
+}
+
+body.sidebar-collapsed .nav-menu-argon>li>a>span,
+body.sidebar-collapsed .nav-menu-argon>li>a>.caret,
+body.sidebar-collapsed .logout-section span {
+    display: none;
+}
+
+body.sidebar-collapsed .logout-section a {
+    justify-content: center;
+    gap: 0;
+}
+
+body.sidebar-collapsed .submenu-argon {
+    max-height: 0 !important;
+    padding-left: 0;
+}
+
+/* Tooltip on collapsed state */
+body.sidebar-collapsed .nav-menu-argon>li>a::after {
+    content: attr(data-title);
+    position: absolute;
+    left: var(--finexy-sidebar-collapsed-width);
+    top: 50%;
+    transform: translateY(-50%);
+    background: #1f2937;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+body.sidebar-collapsed .nav-menu-argon>li>a:hover::after {
+    opacity: 1;
+}
+
+/* ===== Mobile Responsive ===== */
+@media (max-width: 992px) {
+    .sidebar-finexy {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-finexy.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar-toggle-btn {
+        display: none;
+    }
+}
+
+/* Keyboard access to page content without traversing the sidebar. */
+.finexy-skip-link {
+    position: fixed;
+    top: 8px;
+    left: 16px;
+    z-index: 2000;
+    padding: 12px 18px;
+    color: #fff;
+    background: #1f5fae;
+    border-radius: 8px;
+    transform: translateY(-160%);
+}
+.finexy-skip-link:focus {
+    color: #fff;
+    transform: translateY(0);
+    outline: 3px solid #b8d4f3;
+    outline-offset: 2px;
+}
+.mfp-iframe-holder .mfp-content {
+    width: 95%;
+    max-width: 95%;
+    height: 95%;
+}
+
+/* ---- submodule-layout.css ---- */
+/*
+ * Shared SubModule canvas. The dashboard already receives its horizontal
+ * gutter from .main-content, so SubModule pages must not introduce another
+ * max-width or centring layer inside it.
+ */
+body[data-theme="finexy"].module-submodule .app-main__inner,
+body[data-theme="finexy"].module-submodule .member-page.app-main__inner,
+body[data-theme="finexy"].module-submodule .app-main__inner,
+body[data-theme="finexy"].module-submodule .member-page.app-main__inner {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Page title and breadcrumb alignment for admin themes */
+body[data-theme="finexy"] .app-page-title .page-title-wrapper,
+body[data-theme="finexy"] .app-page-title .page-title-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+body[data-theme="finexy"] .app-page-title .page-title-heading,
+body[data-theme="finexy"] .app-page-title .page-title-heading {
+  flex: 0 0 auto !important;
+}
+body[data-theme="finexy"] .app-page-title .page-title-actions,
+body[data-theme="finexy"] .app-page-title .page-title-actions {
+  margin-left: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+@media (max-width: 767.98px) {
+  body[data-theme="finexy"] .app-page-title .page-title-wrapper,
+  body[data-theme="finexy"] .app-page-title .page-title-wrapper {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  body[data-theme="finexy"] .app-page-title .page-title-actions,
+  body[data-theme="finexy"] .app-page-title .page-title-actions {
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+  }
+}
+
+/* Strict Mobile Canvas & Anti-Overflow Lock for all Modules and Submodules */
+@media (max-width: 991.98px) {
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    position: relative !important;
+    touch-action: pan-y !important;
+    overscroll-behavior-x: none !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+  }
+
+  body[data-theme="finexy"].module-submodule .app-main__inner,
+  body[data-theme="finexy"].module-submodule .member-page.app-main__inner,
+  body[data-theme="finexy"].module-submodule .app-main__inner,
+  body[data-theme="finexy"].module-submodule .member-page.app-main__inner,
+  .app-main__inner {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  .app-layout {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .main-content,
+  body[data-theme="finexy"] .main-content,
+  body[data-theme="finexy"] .main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent negative margins from Bootstrap rows spilling outside canvas */
+  .app-main__inner .row,
+  .main-content .row,
+  .card-body .row,
+  .module-submodule .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* Contain cards to viewport */
+  .card,
+  .main-card,
+  .search-filter-card {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Allow inner scroll for tables without moving outer page */
+  .card-body {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    box-sizing: border-box !important;
+  }
+
+  .dataTables_wrapper,
+  .table-responsive,
+  .finexy-table-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    touch-action: pan-x pan-y !important;
+  }
+
+  /* Hide translated offscreen sidebar from viewport calculations */
+  .sidebar-finexy:not(.open) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .sidebar-finexy.open {
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* ---- finexy-compat.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/* Legacy layout compatibility; component appearance lives in the dedicated Finexy stylesheets. */
+html {
+	font-size: 100% !important;
+}
+
+.toggle-group label.toggle-off{
+	left: 47% !important;
+}
+
+.select-wrapper > .select2-container--bootstrap4 { 
+    width: auto;
+    flex: 1 1 auto;
+}
+
+.select-wrapper > .select2-container--bootstrap4 .select2-selection--single {
+    height: 100%;
+    line-height: inherit;
+    padding: 0.5rem 1rem;
+}
+
+:root {
+  --sidebar-width: 300px;
+  --min-sidebar-width: -300px;
+}
+
+.drawer-open {
+	/* width: calc(100% - var(--sidebar-width)) !important; */
+	width: 75% !important;
+	z-index: 1000 !important;
+}
+
+.swal2-container {
+    z-index: 2000 !important;
+}
+
+/* Reset & Clean Up */
+.app-sidebar {
+    width: 250px !important;
+    background: white !important;
+    border-radius: 1rem !important;
+    margin: 1.5rem 0 1.5rem 1.5rem !important;
+    height: calc(100vh - 3rem) !important;
+    position: fixed !important;
+    box-shadow: 0 20px 27px 0 rgba(0, 0, 0, 0.05) !important;
+    border: none !important;
+    z-index: 1000;
+}
+
+/* Hilangkan bullet points dari metisMenu */
+.vertical-nav-menu, .vertical-nav-menu ul {
+    list-style-type: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Link Menu Utama */
+.vertical-nav-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.675rem 1rem !important;
+    color: #67748e !important;
+    font-weight: 500;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+    margin: 0 1rem !important;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+}
+
+.vertical-nav-menu li a:hover, 
+.vertical-nav-menu li a.mm-active {
+    background-color: #f6f9fc !important;
+    color: #344767 !important;
+}
+
+/* Container Icon (Kotak Putih di belakang Icon) */
+.vertical-nav-menu i.menu-icon {
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    color: #5e72e4; /* Warna Biru Argon */
+    font-size: 0.8rem;
+}
+
+/* Meratakan Sub-menu (Dropdown) */
+.vertical-nav-menu ul li a {
+    margin-left: 2.5rem !important;
+    font-size: 0.8rem !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* Section Title (NAVIGASI, PAGES) */
+.nav-title-argon {
+    padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #8392ab;
+    letter-spacing: 0.05rem;
+}
+
+    .errors {
+        color: red;
+    }
+
+    .app-header__logo .logo-src {
+        width: 150px;
+    }
+
+    i.adminigniter-icon {
+        text-align: center;
+        width: 34px;
+        height: 34px;
+        line-height: 34px;
+        position: absolute;
+        left: 5px;
+        top: 50%;
+        margin-top: -17px;
+        font-size: 1.5rem;
+        opacity: .3;
+        transition: color .3s;
+    }
+
+    i.adminigniter-fa {
+        display: inline-block;
+        speak: none;
+        font-style: normal;
+        font-weight: 400;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+.bg-corporate-primary { background-color: var(--corporate-primary, #C21B18) !important; }
+.bg-corporate-primary2 { background-color: var(--corporate-primary2, #E9583C) !important; }
+.bg-corporate-secondary { background-color: var(--corporate-secondary, #7B0E23) !important; }
+.bg-corporate-secondary2 { background-color: var(--corporate-secondary2, #8D1230) !important; }
+
+/* ---- finexy-datatable.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/* DataTables 1.x + Bootstrap 4. Structural/sorting styles are bundled in base.css. */
+.dataTables_wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 4px 0;
+    color: var(--finexy-text, #24344b);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+.dataTables_wrapper > .row { margin-left: 0; margin-right: 0; row-gap: 12px; }
+.dataTables_wrapper > .row > [class*="col-"] { min-width: 0; }
+.dataTables_wrapper .dataTables_filter { text-align: right; }
+.dataTables_wrapper .dataTables_length { text-align: left; }
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_length label { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: .8125rem; font-weight: 400; white-space: normal; }
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    min-height: 38px;
+    padding: 8px 12px;
+    margin: 0;
+    border: 1px solid var(--finexy-border, #d8e2ef);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--finexy-text, #24344b);
+    font-size: .875rem;
+}
+.dataTables_wrapper .dataTables_filter input { width: min(220px, 100%); }
+.dataTables_wrapper .dataTables_length select { padding-right: 28px; }
+.dataTables_wrapper input:focus, .dataTables_wrapper select:focus { border-color: var(--finexy-primary, #1c64f2); box-shadow: var(--finexy-focus-ring, 0 0 0 3px #1c64f229); outline: none; }
+.finexy-table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.finexy-table-scroll:focus-visible { outline: 2px solid var(--finexy-primary, #1c64f2); outline-offset: 2px; }
+/* Let DataTables calculate widths, particularly for cloned scrollX headers. */
+table.dataTable { border-spacing: 0; border: 1px solid var(--finexy-border, #d8e2ef); border-radius: 8px; }
+table.dataTable thead th, table.dataTable thead td {
+    padding: 12px;
+    border-bottom: 1px solid var(--finexy-border, #d8e2ef);
+    background: var(--finexy-surface-muted, #f6f8fc);
+    color: var(--finexy-text, #24344b);
+    font-size: .8125rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+table.dataTable tbody td { padding: 12px; border-bottom: 1px solid #eaf0f6; font-size: .8125rem; line-height: 1.55; vertical-align: middle; color: var(--finexy-text, #24344b); }
+table.dataTable:not(.nowrap) tbody td { white-space: normal; overflow-wrap: break-word; word-break: normal; }
+table.dataTable tbody td.text-nowrap { white-space: nowrap; overflow-wrap: normal; }
+table.dataTable tbody tr:hover { background-color: var(--finexy-primary-soft, #edf4ff); }
+table.dataTable tbody tr:last-child td { border-bottom: 0; }
+table.dataTable tbody td.dataTables_empty { padding: 32px 16px; color: var(--finexy-muted, #64748b); }
+table.dataTable th:focus-visible { outline: 2px solid var(--finexy-primary, #1c64f2); outline-offset: -3px; }
+table.dataTable td .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px !important; min-height: 34px; margin: 2px; font-size: .75rem !important; }
+table.dataTable td .btn svg { width: 16px; height: 16px; }
+.dataTables_scrollHead table.dataTable, .dataTables_scrollBody table.dataTable { margin: 0 !important; border-radius: 0; }
+.dataTables_wrapper .dataTables_info { padding-top: 12px; color: var(--finexy-muted, #64748b); font-size: .8125rem; white-space: normal; }
+.dataTables_wrapper .dataTables_paginate { padding-top: 12px; text-align: right; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0; list-style: none; }
+.pagination .page-item { margin: 0; }
+.pagination .page-link,
+.dataTables_paginate > .paginate_button,
+.dataTables_paginate > span > .paginate_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--finexy-border, #d8e2ef);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--finexy-text, #24344b);
+    font-size: .8125rem;
+    text-decoration: none;
+}
+/* Bootstrap renders paginate_button on <li>; style its link, not a second box. */
+.dataTables_paginate li.paginate_button { margin: 0; padding: 0; border: 0; background: transparent; }
+.pagination .page-link:hover, .dataTables_paginate a.paginate_button:hover { background: var(--finexy-primary-soft, #edf4ff); color: var(--finexy-primary, #1c64f2); }
+.pagination .page-item.active .page-link,
+.dataTables_paginate .paginate_button.current { background: var(--finexy-primary, #1c64f2); border-color: var(--finexy-primary, #1c64f2); color: #fff; }
+.pagination .page-item.disabled .page-link,
+.dataTables_paginate .paginate_button.disabled { color: #94a3b8; background: #f8fafc; cursor: default; pointer-events: none; }
+.pagination .page-link:focus-visible { box-shadow: var(--finexy-focus-ring, 0 0 0 3px #1c64f229); outline: none; }
+.dataTables_paginate svg { width: 16px; height: 16px; }
+.dataTables_wrapper .dataTables_processing { z-index: 2; border: 1px solid var(--finexy-border, #d8e2ef); border-radius: 10px; background: #fff; color: var(--finexy-primary, #1c64f2); box-shadow: 0 4px 16px #24344b14; }
+@media (max-width: 767.98px) {
+    .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_length { text-align: left; }
+    .dataTables_wrapper .dataTables_filter label { display: flex; width: 100%; }
+    .dataTables_wrapper .dataTables_filter input { flex: 1; min-width: 0; width: 100%; font-size: 1rem; }
+    .dataTables_wrapper .dataTables_length select { font-size: 1rem; }
+    .dataTables_wrapper .dataTables_paginate { text-align: left; }
+    div.dataTables_wrapper div.dataTables_paginate ul.pagination { flex-wrap: wrap; justify-content: flex-start; }
+    .pagination .page-link { min-width: 40px; min-height: 40px; }
+}
+
+/* ---- finexy-forms.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/* Shared form controls: Bootstrap 4/5 markup, Select2 and upload fields. */
+body[data-theme="finexy"] .form-group { margin-bottom: 18px; }
+body[data-theme="finexy"] label:not(.custom-control-label):not(.form-check-label):not(.btn) { color: var(--finexy-text); font-size: .875rem; font-weight: 500; margin-bottom: 6px; }
+body[data-theme="finexy"] .form-control,
+body[data-theme="finexy"] .custom-select,
+body[data-theme="finexy"] .form-select {
+    min-height: var(--finexy-control-height);
+    height: auto;
+    padding: 9px 12px;
+    border: 1px solid var(--finexy-border);
+    border-radius: var(--finexy-radius);
+    background-color: var(--finexy-surface);
+    color: var(--finexy-text);
+    font-size: .875rem;
+    line-height: 1.5;
+    box-shadow: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+body[data-theme="finexy"] textarea.form-control { min-height: 112px; resize: vertical; }
+body[data-theme="finexy"] .form-control-sm { min-height: 36px; padding: 6px 10px; }
+body[data-theme="finexy"] .form-control:focus,
+body[data-theme="finexy"] .custom-select:focus,
+body[data-theme="finexy"] .form-select:focus { border-color: var(--finexy-primary); box-shadow: var(--finexy-focus-ring); outline: none; }
+body[data-theme="finexy"] .form-control::placeholder { color: #8897ab; opacity: 1; }
+body[data-theme="finexy"] .form-control:disabled,
+body[data-theme="finexy"] .form-control[readonly] { background: #f1f5f9; color: #64748b; }
+body[data-theme="finexy"] .form-control.is-invalid { border-color: #dc2626; }
+body[data-theme="finexy"] .form-control.is-invalid:focus { box-shadow: 0 0 0 3px #dc262620; }
+body[data-theme="finexy"] .form-control.is-valid { border-color: #15803d; }
+body[data-theme="finexy"] .invalid-feedback, body[data-theme="finexy"] .help-block.with-errors { color: #b42318; font-size: .8125rem; }
+body[data-theme="finexy"] .form-text, body[data-theme="finexy"] .help-block { margin-top: 6px; color: var(--finexy-muted); font-size: .8125rem; }
+body[data-theme="finexy"] .input-group-text { border-color: var(--finexy-border); border-radius: var(--finexy-radius); background: var(--finexy-surface-muted); color: var(--finexy-muted); }
+body[data-theme="finexy"] .input-group > .form-control:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+body[data-theme="finexy"] .input-group > .form-control:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+body[data-theme="finexy"] .input-group-append > .btn, body[data-theme="finexy"] .input-group-append > .input-group-text { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+body[data-theme="finexy"] .input-group-prepend > .input-group-text { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+body[data-theme="finexy"] input[type="checkbox"], body[data-theme="finexy"] input[type="radio"] { accent-color: var(--finexy-primary); }
+body[data-theme="finexy"] .select2-container { max-width: 100%; }
+body[data-theme="finexy"] .select2-container .select2-selection { min-height: var(--finexy-control-height); border: 1px solid var(--finexy-border); border-radius: var(--finexy-radius); background: #fff; font-size: .875rem; }
+body[data-theme="finexy"] .select2-container .select2-selection--single { display: flex; align-items: center; height: auto; padding: 6px 30px 6px 12px; }
+body[data-theme="finexy"] .select2-container .select2-selection--single .select2-selection__rendered { padding: 0; color: var(--finexy-text); }
+body[data-theme="finexy"] .select2-container .select2-selection--single .select2-selection__arrow { top: 50%; right: 8px; transform: translateY(-50%); }
+body[data-theme="finexy"] .select2-container--focus .select2-selection,
+body[data-theme="finexy"] .select2-container--open .select2-selection { border-color: var(--finexy-primary); box-shadow: var(--finexy-focus-ring); }
+body[data-theme="finexy"] .select2-container--disabled .select2-selection { background: #f1f5f9; }
+body[data-theme="finexy"] .select2-selection--multiple .select2-selection__rendered { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 8px; }
+body[data-theme="finexy"] .select2-container .select2-selection__choice { margin: 2px 0; padding: 3px 8px; border: 1px solid #c7daf8; border-radius: 6px; background: var(--finexy-primary-soft); color: var(--finexy-text); }
+body[data-theme="finexy"] .select2-dropdown { border-color: var(--finexy-border); border-radius: 8px; box-shadow: 0 8px 24px #24344b14; }
+body[data-theme="finexy"] .select2-search--dropdown .select2-search__field { padding: 8px; border: 1px solid var(--finexy-border); border-radius: 6px; }
+body[data-theme="finexy"] .select2-results__option--highlighted[aria-selected] { background: var(--finexy-primary); color: #fff; }
+body[data-theme="finexy"] .dropzone { border: 1px dashed #9ab9e6; border-radius: 12px; background: #f8fbff; }
+body[data-theme="finexy"] .dropzone.dz-drag-hover { border-color: var(--finexy-primary); background: var(--finexy-primary-soft); }
+@media (max-width: 767.98px) {
+    body[data-theme="finexy"] .form-control,
+    body[data-theme="finexy"] .custom-select,
+    body[data-theme="finexy"] .form-select,
+    body[data-theme="finexy"] .select2-search__field { font-size: 1rem; }
+}
+
+/* Filter Select Pill Styling */
+.input-group-prepend > .btn-secondary {
+    background-color: #64748b;
+    border-color: #64748b;
+    color: #fff;
+    font-weight: 600;
+    border-top-left-radius: 50rem;
+    border-bottom-left-radius: 50rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    cursor: default;
+    height: var(--finexy-control-height, 38px);
+    display: inline-flex;
+    align-items: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+.input-group-prepend > .btn-secondary + .form-control,
+.input-group-prepend > .btn-secondary + .custom-select {
+    border-top-right-radius: 50rem;
+    border-bottom-right-radius: 50rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-color: #cbd5e1;
+}
+.input-group-prepend > .btn-secondary + .form-control:focus,
+.input-group-prepend > .btn-secondary + .custom-select:focus {
+    border-color: var(--finexy-primary, #3b82f6);
+}
+
+/* ---- finexy-legacy-override.css ---- */
+/* Admin Zavier theme-owned stylesheet; visual tokens are finalized by css/theme.css. */
+/**
+ * Finexy Theme — Legacy ArchitectUI Global Override
+ * Refactors old Bootstrap 4 / ArchitectUI structural classes to match Finexy's clean dashboard aesthetic.
+ */
+
+/* 1. App Main Inner (Prevent double padding and stretching) */
+.app-main__inner {
+    padding: 0 !important;
+    /* Reset ArchitectUI default padding which conflicts with .main-content */
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible;
+    /* Prevent inner rows from causing global horizontal scroll */
+}
+
+/* 2. Page Title Header Modernization */
+.app-page-title {
+    padding: 0 0 20px 0 !important;
+    margin: 0 0 20px 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+.page-title-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-title-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+    border-radius: 12px;
+    color: var(--finexy-primary, #1c64f2);
+    background: var(--finexy-primary-soft, #edf4ff);
+    box-shadow: none;
+}
+.page-title-icon svg { width: 23px; height: 23px; }
+
+.page-title-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: #1f2937 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+.page-title-subheading {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #6b7280 !important;
+    margin-top: 4px !important;
+}
+
+/* Breadcrumbs use the same spacing and blue accent throughout the dashboard. */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+    font-size: .8125rem;
+    line-height: 1.6;
+}
+.breadcrumb-item { min-width: 0; overflow-wrap: anywhere; }
+.breadcrumb-item a { color: var(--finexy-primary, #1c64f2); text-decoration: none; }
+.breadcrumb-item a:hover { text-decoration: underline; }
+.breadcrumb-item.active, .breadcrumb-item[aria-current="page"] { color: var(--finexy-muted, #64748b); }
+.breadcrumb-item + .breadcrumb-item { padding-left: 8px; }
+.breadcrumb-item + .breadcrumb-item::before { content: '/'; padding-right: 8px; color: #94a3b8; }
+.breadcrumb svg, .breadcrumb i { width: 15px; height: 15px; margin-right: 4px; vertical-align: -3px; }
+.page-title-actions { min-width: 0; }
+.page-title-actions .breadcrumb { padding: 0; margin: 0; background: transparent; }
+
+/* 3. Cards Refactoring */
+.main-card,
+.card {
+    border: 1px solid #f3f4f6 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    background-color: #ffffff !important;
+    margin-bottom: 24px !important;
+    overflow: visible;
+}
+
+.card-header {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+    padding: 20px 24px !important;
+    min-height: auto !important;
+    display: flex;
+    align-items: center;
+    font-weight: 600 !important;
+    color: #1f2937 !important;
+    font-size: 15px !important;
+}
+
+.card-header .header-icon {
+    margin-right: 12px;
+    font-size: 18px;
+    color: var(--finexy-primary, #1c64f2);
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.card-body {
+    padding: 24px !important;
+}
+
+.card-footer {
+    background-color: #f9fafb !important;
+    border-top: 1px solid #f3f4f6 !important;
+    padding: 16px 24px !important;
+}
+
+/* 4. Fix Bootstrap Row Negative Margins */
+.app-main__inner>.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100%;
+}
+
+.card-body>.row {
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+}
+
+.card-body>.row>[class^="col-"] {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+/* Standard Buttons overhaul */
+.btn {
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary {
+    background-color: var(--finexy-primary, #1c64f2) !important;
+    border-color: var(--finexy-primary, #1c64f2) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--finexy-primary-hover, #164fc4) !important;
+    border-color: var(--finexy-primary-hover, #164fc4) !important;
+}
+
+.btn-success {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+    color: white !important;
+}
+
+.btn-success:hover {
+    background-color: #059669 !important;
+    border-color: #059669 !important;
+}
+
+/* Adjust Dropdown buttons in list pages */
+.dropdown-menu {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    padding: 8px 0 !important;
+}
+
+.dropdown-item {
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    color: #374151 !important;
+    transition: background-color 0.2s !important;
+}
+
+.dropdown-item:hover {
+    background-color: #f3f4f6 !important;
+    color: #111827 !important;
+}
+
+.dropdown-header {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #9ca3af !important;
+    padding: 8px 16px 4px !important;
+}
+
+/* ===== 5. Modern Report Explorer Styles (Laporan pages) ===== */
+.columns-section {
+    background-color: #ffffff !important;
+    border: 1px solid #f0ece8 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01) !important;
+}
+
+.columns-section h6 {
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    font-size: 14px !important;
+}
+
+.columns-section .form-check {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.columns-section .form-check-input {
+    width: 16px !important;
+    height: 16px !important;
+    margin-top: 0.25rem !important;
+}
+
+.columns-section .form-check-label {
+    font-size: 13.5px !important;
+    color: #4b5563 !important;
+    padding-left: 6px !important;
+    cursor: pointer;
+}
+
+.filters-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)) !important;
+    gap: 20px !important;
+    margin-bottom: 24px !important;
+}
+
+.filter-section {
+    border: 1px solid #f0ece8 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin-bottom: 0 !important;
+    background-color: #faf9f7 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.01) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.filter-section:hover {
+    border-color: #e5e7eb !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+}
+
+.filter-section h6 {
+    color: #1f2937 !important;
+    font-weight: 700 !important;
+    font-size: 13.5px !important;
+    margin-bottom: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.filter-section h6 i,
+.filter-section h6 svg {
+    color: var(--finexy-primary, #1c64f2) !important;
+}
+
+.filter-section label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #6b7280 !important;
+    margin-bottom: 6px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Preview Section Modernization */
+.preview-container {
+    margin-top: 30px !important;
+    border-top: 1px solid #f0ece8 !important;
+    padding-top: 24px !important;
+}
+
+.preview-container h5 {
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+    font-size: 16px !important;
+    margin-bottom: 16px !important;
+}
+
+.preview-table {
+    max-height: 500px !important;
+    overflow-y: auto !important;
+    border: 1px solid #f0ece8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01) !important;
+}
+
+.preview-table::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.preview-table::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.preview-table::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 3px;
+}
+
+.preview-table table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.preview-table table th {
+    background: #faf9f7 !important;
+    color: #4b5563 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #f0ece8 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    text-align: left !important;
+}
+
+.preview-table table td {
+    padding: 12px 16px !important;
+    font-size: 13.5px !important;
+    color: #374151 !important;
+    border-bottom: 1px solid #f0ece8 !important;
+    background-color: #ffffff !important;
+}
+
+.preview-table table tr:hover td {
+    background-color: #fcfbf9 !important;
+}
+
+.preview-table table tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Warnings and Alerts Override */
+.alert-info {
+    background-color: #eff6ff !important;
+    border-color: #dbeafe !important;
+    color: #1d4ed8 !important;
+    border-radius: 10px !important;
+    font-size: 13.5px !important;
+}
+
+.alert-warning {
+    background-color: #fffbeb !important;
+    border-color: #fef3c7 !important;
+    color: #b45309 !important;
+    border-radius: 10px !important;
+    font-size: 13.5px !important;
+}
+
+.alert-danger {
+    background-color: #fef2f2 !important;
+    border-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    border-radius: 10px !important;
+    font-size: 13.5px !important;
+}
+
+.btn-danger {
+    background-color: #ef4444 !important;
+    border-color: #ef4444 !important;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+}
+
+.btn-secondary {
+    background-color: #6b7280 !important;
+    border-color: #6b7280 !important;
+    color: white !important;
+}
+
+.btn-secondary:hover {
+    background-color: #4b5563 !important;
+    border-color: #4b5563 !important;
+}
+
+@media (max-width: 767.98px) {
+    .page-title-wrapper { align-items: flex-start; gap: 12px; }
+    .page-title-heading { font-size: 1.2rem !important; }
+    .page-title-actions { width: 100%; margin-left: 0; }
+    .app-page-title { margin-bottom: 16px !important; padding-bottom: 16px !important; }
+    .card-header, .card-body, .card-footer { padding: 16px !important; }
+    .card-header { flex-wrap: wrap; gap: 8px; }
+}
+
+
+/* ================================================================
+   FINEKEY OVERRIDE — aksen/menu aktif sidebar admin: ORANYE (#1565c0)
+   Menimpa warna biru bawaan tema finexy (#2563eb / #1f5fd6 / #dbeafe)
+   ================================================================ */
+body[data-theme="finexy"] .nav-menu-argon>li>a.active {
+    border-color: rgb(255 107 53 / 40%);
+    background: var(--fx-primary, #1565c0);
+    color: #fff;
+    box-shadow: 0 8px 20px rgb(255 107 53 / 32%);
+}
+body[data-theme="finexy"] .nav-menu-argon>li>a.active::after {
+    background: #FFA375;
+}
+body[data-theme="finexy"] .nav-menu-argon>li>a.active svg,
+body[data-theme="finexy"] .nav-menu-argon>li>a.active i:first-child {
+    color: #fff;
+    stroke: #fff;
+}
+body[data-theme="finexy"] .nav-menu-argon>li>a:hover {
+    border-color: rgb(255 107 53 / 18%);
+    background: rgb(255 107 53 / 9%);
+    color: #1565c0;
+}
+body[data-theme="finexy"] .submenu-argon li a.active {
+    background: rgb(255 107 53 / 12%);
+    color: #1565c0;
+    font-weight: 650;
+}
+body[data-theme="finexy"] .submenu-argon li a.active svg {
+    color: #1565c0;
+    stroke: #1565c0;
+}
